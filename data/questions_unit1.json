@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "u1_001",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "특정한 조건에서 항상 일정한 값을 가지며, 물질의 양에 따라 달라지지 않는 고유한 성질을 무엇이라고 하는가?",
+    "choices": [
+      "물질의 특성",
+      "질량",
+      "부피",
+      "농도"
+    ],
+    "answer": 0,
+    "explanation": "물질의 특성은 양에 관계없이 일정하며, 여러 물질을 구별하는 기준이 됩니다."
+  },
+  {
+    "id": "u1_002",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "물질을 구별할 수 있는 특성 중 하나로, 어떤 물질의 질량을 부피로 나눈 값(단위 부피당 질량)을 무엇이라고 하는가?",
+    "choices": [
+      "용해도",
+      "밀도",
+      "끓는점",
+      "녹는점"
+    ],
+    "answer": 1,
+    "explanation": "밀도 = 질량 ÷ 부피이며, 단위 부피당 질량을 뜻합니다."
+  },
+  {
+    "id": "u1_003",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "밀도는 단위 부피당 질량이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "밀도는 물질의 질량을 부피로 나눈 값으로, 단위 부피당 질량입니다."
+  },
+  {
+    "id": "u1_004",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "질량이 같을 때 부피가 클수록 밀도가 크다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "밀도 = 질량/부피이므로, 질량이 같을 때 부피가 클수록 밀도는 작아집니다."
+  },
+  {
+    "id": "u1_005",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "밀도의 단위는 주로 g/cm³, g/mL 등을 사용한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "질량(g)을 부피(cm³ 또는 mL)로 나누므로 주로 g/cm³, g/mL를 사용합니다."
+  },
+  {
+    "id": "u1_006",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "밀도는 물질의 특성이므로 온도와 압력과 관계없이 항상 일정하다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "밀도는 온도와 압력에 따라 부피가 변하므로(특히 기체) 온도와 압력의 영향을 받습니다."
+  },
+  {
+    "id": "u1_007",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "기체의 밀도를 나타낼 때에는 온도와 압력을 함께 표시한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "기체는 온도와 압력에 따라 부피가 크게 변하므로 반드시 함께 표시해야 합니다."
+  },
+  {
+    "id": "u1_008",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "서로 섞이지 않는 여러 물질을 한 용기에 넣었을 때, 밀도가 ( ① ) 물질은 아래로 가라앉고 밀도가 ( ② ) 물질은 위로 뜬다.",
+    "choices": [
+      "① 큰, ② 작은",
+      "① 작은, ② 큰",
+      "① 같은, ② 큰",
+      "① 작은, ② 같은"
+    ],
+    "answer": 0,
+    "explanation": "밀도가 큰 물질이 아래로 가라앉고, 밀도가 작은 물질이 위로 뜹니다."
+  },
+  {
+    "id": "u1_009",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "소금이 물에 녹는 것처럼 한 물질이 다른 물질에 고르게 섞이는 현상은 ( ① )이며, 이때 소금은 ( ② ), 물은 ( ③ )이다.",
+    "choices": [
+      "① 용해, ② 용질, ③ 용매",
+      "① 용해, ② 용매, ③ 용질",
+      "① 융해, ② 용질, ③ 용매",
+      "① 증류, ② 용매, ③ 용질"
+    ],
+    "answer": 0,
+    "explanation": "녹는 물질(소금)이 용질, 녹이는 물질(물)이 용매, 고르게 섞이는 현상이 용해입니다."
+  },
+  {
+    "id": "u1_010",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "용액은 용질과 용매가 균일하게 섞여 있으며, 오랫동안 놓아두어도 가라앉는 것이 없다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "용액은 입자가 고르게 퍼져 있어 시간이 지나도 가라앉지 않습니다."
+  },
+  {
+    "id": "u1_011",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "용액은 모두 무색 투명하다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "황산 구리(Ⅱ) 수용액(파란색)처럼 색깔을 띠는 용액도 있습니다."
+  },
+  {
+    "id": "u1_012",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "일정량의 용매에 용질이 최대로 녹아 더 이상 녹을 수 없는 용액을 ( ① ), 용질이 더 녹을 수 있는 용액을 ( ② )이라고 한다.",
+    "choices": [
+      "① 포화 용액, ② 불포화 용액",
+      "① 불포화 용액, ② 포화 용액",
+      "① 순물질, ② 혼합물",
+      "① 과포화 용액, ② 순물질"
+    ],
+    "answer": 0,
+    "explanation": "최대로 녹아 있는 상태가 포화 용액, 덜 녹아 더 녹을 수 있는 상태가 불포화 용액입니다."
+  },
+  {
+    "id": "u1_013",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "용해도는 어떤 온도에서 '용액' 100 g에 최대로 녹일 수 있는 용질의 g 수이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "용액 100 g이 아니라 '용매' 100 g에 최대로 녹을 수 있는 용질의 g 수입니다."
+  },
+  {
+    "id": "u1_014",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "기체의 용해도는 온도가 낮을수록, 압력이 높을수록 증가한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "탄산음료를 차갑고 뚜껑을 꼭 닫아(고압) 보관하면 기체가 많이 녹아 있습니다."
+  },
+  {
+    "id": "u1_015",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "고체의 용해도는 온도와 압력이 높을수록 크게 증가한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "고체의 용해도는 온도의 영향은 크지만, 압력의 영향은 거의 받지 않습니다."
+  },
+  {
+    "id": "u1_016",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "탄산음료의 톡 쏘는 맛을 강하게 유지하려면 압력은 ( ① ), 온도는 ( ② ) 보관해야 한다.",
+    "choices": [
+      "① 높게, ② 낮게",
+      "① 낮게, ② 높게",
+      "① 높게, ② 높게",
+      "① 낮게, ② 낮게"
+    ],
+    "answer": 0,
+    "explanation": "이산화 탄소(기체)의 용해도는 압력이 높고 온도가 낮을수록 커집니다."
+  },
+  {
+    "id": "u1_017",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "같은 순물질의 녹는점과 어는점은 서로 같다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "순물질은 고체→액체(녹는점)와 액체→고체(어는점) 온도가 동일합니다."
+  },
+  {
+    "id": "u1_018",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "물질의 질량이 달라지면 녹는점과 어는점도 달라진다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "녹는점과 어는점은 물질의 특성이므로 질량에 관계없이 일정합니다."
+  },
+  {
+    "id": "u1_019",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "부엌에서 쓰는 조리 기구의 재료로는 녹는점이 낮은 물질을 사용한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "조리 중 쉽게 녹지 않도록 녹는점이 높은 물질을 사용해야 합니다."
+  },
+  {
+    "id": "u1_020",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "액체에서 기체로 상태 변화 하는 동안 일정하게 유지되는 온도를 무엇이라고 하는가?",
+    "choices": [
+      "녹는점",
+      "어는점",
+      "끓는점",
+      "용해도"
+    ],
+    "answer": 2,
+    "explanation": "액체가 끓어 기체로 변하는 동안 일정하게 유지되는 온도가 끓는점입니다."
+  },
+  {
+    "id": "u1_021",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "순물질은 다른 물질이 섞이지 않고 한 가지 물질로만 이루어진 물질이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "순물질은 한 종류의 물질로 이루어져 녹는점·끓는점·밀도가 일정합니다."
+  },
+  {
+    "id": "u1_022",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "물은 혼합물이고, 공기는 순물질이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "물은 순물질이고, 공기는 질소·산소 등이 섞인 혼합물입니다."
+  },
+  {
+    "id": "u1_023",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "혼합물을 이루는 순물질은 각각의 성질을 그대로 지닌 채 섞여 있다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "혼합물은 성분 물질의 성질이 사라지지 않고 그대로 유지됩니다."
+  },
+  {
+    "id": "u1_024",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "모래, 우유, 주스는 모두 순물질이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "모래, 우유, 주스는 여러 물질이 섞여 있는 혼합물입니다."
+  },
+  {
+    "id": "u1_025",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "겨울철 자동차 냉각수에 부동액을 넣는 까닭은 어는점을 어떻게 만들기 위해서인가?",
+    "choices": [
+      "어는점을 낮추어 얼지 않게 하기 위해",
+      "어는점을 높여 빨리 얼게 하기 위해",
+      "밀도를 크게 만들기 위해",
+      "용해도를 낮추기 위해"
+    ],
+    "answer": 0,
+    "explanation": "순수한 물에 부동액을 섞어 혼합물을 만들면 어는점이 낮아져 겨울에도 얼지 않습니다."
+  },
+  {
+    "id": "u1_026",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "달걀을 삶을 때 물에 소금을 넣으면 ( ① )이 높아지므로 100 ℃보다 ( ② ) 온도에서 조리할 수 있다.",
+    "choices": [
+      "① 끓는점, ② 높은",
+      "① 녹는점, ② 낮은",
+      "① 끓는점, ② 낮은",
+      "① 어는점, ② 높은"
+    ],
+    "answer": 0,
+    "explanation": "물에 소금을 넣으면 혼합물이 되어 끓는점이 100 ℃보다 높아집니다."
+  },
+  {
+    "id": "u1_027",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "혼합물 분리에 이용할 수 있는 '물질의 특성'만으로 짝지어진 것은?",
+    "choices": [
+      "밀도, 끓는점, 용해도",
+      "질량, 부피, 밀도",
+      "질량, 끓는점, 부피",
+      "넓이, 부피, 용해도"
+    ],
+    "answer": 0,
+    "explanation": "밀도·끓는점·녹는점·용해도는 물질의 특성이며, 질량·부피는 양에 따라 변해 특성이 아닙니다."
+  },
+  {
+    "id": "u1_028",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "적은 양의 불순물이 섞인 고체 물질을 뜨거운 물에 녹인 뒤 냉각해 순수한 결정을 얻는(재결정) 방법은 어떤 특성 차이를 이용하는가?",
+    "choices": [
+      "밀도 차",
+      "끓는점 차",
+      "온도에 따른 용해도 차",
+      "녹는점 차"
+    ],
+    "answer": 2,
+    "explanation": "재결정은 온도에 따른 고체 물질의 용해도 차를 이용하는 분리 방법입니다."
+  },
+  {
+    "id": "u1_029",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "액체 혼합물을 가열할 때 끓어 나오는 기체를 냉각하여 순수한 액체를 얻는(증류) 방법은 어떤 특성 차이를 이용하는가?",
+    "choices": [
+      "끓는점 차",
+      "밀도 차",
+      "용해도 차",
+      "굳기 차"
+    ],
+    "answer": 0,
+    "explanation": "증류는 성분 액체들의 끓는점 차이를 이용해 분리하는 방법입니다."
+  },
+  {
+    "id": "u1_030",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "소금물을 가열하면 끓는점이 더 (  ) 물만 수증기로 끓어 나오고, 이를 냉각하면 순수한 물을 얻을 수 있다.",
+    "choices": [
+      "낮은",
+      "높은",
+      "같은",
+      "일정하지 않은"
+    ],
+    "answer": 0,
+    "explanation": "물(100℃)이 소금보다 끓는점이 훨씬 낮으므로 물만 먼저 기화합니다."
+  },
+  {
+    "id": "u1_031",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "자연 상태의 암석을 가열해 녹여서 속에 포함된 금속을 분리할 때는 어떤 특성 차이를 이용하는가?",
+    "choices": [
+      "녹는점 차",
+      "용해도 차",
+      "색깔 차",
+      "냄새 차"
+    ],
+    "answer": 0,
+    "explanation": "암석과 금속의 녹는점 차이를 이용해 녹는점이 낮은 금속을 먼저 녹여 분리합니다."
+  },
+  {
+    "id": "u1_032",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "용해도가 서로 다른 고체 혼합물을 뜨거운 물에 모두 녹였다가 냉각하면, 온도에 따른 용해도 차가 (  ) 물질이 먼저 석출된다.",
+    "choices": [
+      "큰",
+      "작은",
+      "0인",
+      "일정한"
+    ],
+    "answer": 0,
+    "explanation": "온도가 내려갈 때 용해도가 급격히 줄어드는(용해도 차가 큰) 물질이 먼저 결정으로 석출됩니다."
+  },
+  {
+    "id": "u1_033",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "다음 중 두 물질과 그것을 구별할 수 있는 성질이 잘못 짝 지어진 것은?",
+    "choices": [
+      "소금과 설탕 - 맛을 본다",
+      "소금과 황산 구리(Ⅱ) - 색깔을 관찰한다",
+      "석고와 금강석 - 굳기를 비교한다",
+      "에탄올과 메탄올 - 냄새를 맡아본다"
+    ],
+    "answer": 3,
+    "explanation": "에탄올과 메탄올은 냄새가 비슷하고 메탄올은 유독하므로 끓는점 등 다른 특성으로 구별해야 합니다."
+  },
+  {
+    "id": "u1_034",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "물질의 특성에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "물질의 종류를 구별할 수 있다.",
+      "물질의 양에 관계없이 일정하다.",
+      "밀도, 녹는점, 끓는점, 용해도 등이 있다.",
+      "질량은 물질의 고유한 양으로 물질의 특성이다."
+    ],
+    "answer": 3,
+    "explanation": "질량은 물질의 양에 따라 달라지므로 물질의 특성이 아닙니다."
+  },
+  {
+    "id": "u1_035",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "보기에서 물질을 구별할 수 있는 성질(물질의 특성)만 모두 고른 것은?\n[ㄱ. 넓이  ㄴ. 밀도  ㄷ. 질량  ㄹ. 농도  ㅁ. 녹는점  ㅂ. 용해도]",
+    "choices": [
+      "ㄱ, ㄴ, ㄷ",
+      "ㄴ, ㄹ, ㅂ",
+      "ㄴ, ㅁ, ㅂ",
+      "ㄷ, ㄹ, ㅁ"
+    ],
+    "answer": 2,
+    "explanation": "넓이·질량·농도는 양에 따라 변하며, 밀도(ㄴ)·녹는점(ㅁ)·용해도(ㅂ)가 물질의 특성입니다."
+  },
+  {
+    "id": "u1_036",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "질량이 210 g이고 부피가 20 cm³인 금속이 있다. 밀도 표[알루미늄 2.7, 철 7.9, 은 10.5, 금 19.3 (g/cm³)]를 참고할 때 이 금속은 무엇인가?",
+    "choices": [
+      "알루미늄",
+      "철",
+      "은",
+      "금"
+    ],
+    "answer": 2,
+    "explanation": "밀도 = 210 g ÷ 20 cm³ = 10.5 g/cm³이므로 은입니다."
+  },
+  {
+    "id": "u1_037",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "밀도를 나타낼 때 반드시 온도와 압력을 함께 표시해야 하는 물질은?",
+    "choices": [
+      "물",
+      "금",
+      "산소",
+      "알루미늄"
+    ],
+    "answer": 2,
+    "explanation": "산소는 기체로, 온도와 압력에 따라 부피와 밀도가 크게 변합니다."
+  },
+  {
+    "id": "u1_038",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "다음 중 밀도와 관련 있는 현상이 아닌 것은?",
+    "choices": [
+      "비행선에 헬륨 기체를 채워 띄운다.",
+      "소금은 물에 녹지만, 기름에는 녹지 않는다.",
+      "극지방 바다 위에 거대한 빙산이 떠 있다.",
+      "물 위에 식용유를 넣으면 식용유가 위로 뜬다."
+    ],
+    "answer": 1,
+    "explanation": "소금이 물에 녹고 기름에 녹지 않는 것은 '용해도' 차이 때문입니다."
+  },
+  {
+    "id": "u1_039",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "용해와 용액에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "용액은 용질과 용매가 고르게 섞여 있는 것이다.",
+      "불포화 용액에는 용질이 더 녹을 수 없다.",
+      "용액의 질량은 용질과 용매의 질량의 합과 같다.",
+      "소금물에서 소금은 용질, 물은 용매이다."
+    ],
+    "answer": 1,
+    "explanation": "불포화 용액은 포화 상태보다 용질이 덜 녹아 있어 용질이 더 녹을 수 있습니다."
+  },
+  {
+    "id": "u1_040",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "용해도에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "용해도는 물질의 특성이다.",
+      "어떤 온도에서 용매 100 g에 최대로 녹을 수 있는 용질의 g 수이다.",
+      "고체의 용해도는 압력의 영향을 거의 받지 않는다.",
+      "기체의 용해도는 온도가 높을수록 증가한다."
+    ],
+    "answer": 3,
+    "explanation": "기체의 용해도는 온도가 낮을수록 증가하고, 온도가 높을수록 감소합니다."
+  },
+  {
+    "id": "u1_041",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "차가운 탄산음료가 든 시험관을 뜨거운 물에 넣었을 때의 설명으로 옳지 않은 것은?",
+    "choices": [
+      "탄산음료에서 기포가 더 많이 발생한다.",
+      "기포는 이산화 탄소 기체가 빠져나오면서 생긴다.",
+      "온도가 높아져 물에 녹을 수 있는 이산화 탄소의 양이 증가했다.",
+      "시험관을 차가운 물에 넣으면 기포의 양이 줄어든다."
+    ],
+    "answer": 2,
+    "explanation": "온도가 높아지면 기체의 용해도가 감소하여 이산화 탄소가 기포로 빠져나옵니다."
+  },
+  {
+    "id": "u1_042",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "압력솥으로 밥을 지으면 일반 냄비보다 밥이 빨리 되는 까닭은?",
+    "choices": [
+      "압력이 높아져 물의 끓는점이 높아지기 때문이다.",
+      "압력이 높아져 물의 끓는점이 낮아지기 때문이다.",
+      "압력이 낮아져 물의 끓는점이 높아지기 때문이다.",
+      "불꽃이 세져 물의 끓는점이 낮아지기 때문이다."
+    ],
+    "answer": 0,
+    "explanation": "압력솥 내부는 압력이 높아 물이 100 ℃보다 높은 온도에서 끓으므로 밥이 빨리 익습니다."
+  },
+  {
+    "id": "u1_043",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "끓는점에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "외부 압력이 달라져도 끓는점은 항상 일정하다.",
+      "액체가 끓는 동안 일정하게 유지되는 온도이다.",
+      "물질의 종류가 같으면 양에 관계없이 일정하다.",
+      "불꽃이 셀수록 끓는점에 도달하는 시간이 짧아진다."
+    ],
+    "answer": 0,
+    "explanation": "외부 압력이 높아지면 끓는점도 높아지고, 압력이 낮아지면(높은 산) 끓는점도 낮아집니다."
+  },
+  {
+    "id": "u1_044",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "실온의 물 10 g에 질산 칼륨 5 g을 넣은 시험관을 얼음물과 뜨거운 물에 각각 넣었을 때의 설명으로 옳지 않은 것은?",
+    "choices": [
+      "온도에 따른 용해도 차이를 알아보는 실험이다.",
+      "질산 칼륨은 온도가 높을수록 많이 녹는다.",
+      "얼음물이 든 비커에 넣으면 질산 칼륨이 모두 녹는다.",
+      "일정 온도에서 용매에 녹을 수 있는 용질의 양에는 한계가 있다."
+    ],
+    "answer": 2,
+    "explanation": "얼음물에 넣으면 온도가 낮아져 용해도가 작아지므로 질산 칼륨 결정이 석출됩니다."
+  },
+  {
+    "id": "u1_045",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "보기에서 순물질만으로 짝지어진 것은?\n[ㄱ. 공기  ㄴ. 식초  ㄷ. 14K 금  ㄹ. 산소  ㅁ. 수증기  ㅂ. 에탄올]",
+    "choices": [
+      "ㄱ, ㄷ, ㄹ",
+      "ㄴ, ㄹ, ㅁ",
+      "ㄹ, ㅁ, ㅂ",
+      "ㄷ, ㅁ, ㅂ"
+    ],
+    "answer": 2,
+    "explanation": "공기·식초·14K 금은 혼합물이고, 산소(ㄹ)·수증기(ㅁ)·에탄올(ㅂ)은 순물질입니다."
+  },
+  {
+    "id": "u1_046",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "다음 중 혼합물인 것은?",
+    "choices": [
+      "물",
+      "산소",
+      "우유",
+      "구리"
+    ],
+    "answer": 2,
+    "explanation": "우유는 물·지방·단백질 등이 섞여 있는 혼합물입니다."
+  },
+  {
+    "id": "u1_047",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "순물질과 혼합물에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "금, 다이아몬드, 에탄올은 순물질이다.",
+      "순물질은 한 종류의 물질로만 이루어져 있다.",
+      "혼합물은 두 가지 이상의 물질이 섞여 있다.",
+      "혼합물은 성분 물질과는 전혀 다른 새로운 성질을 가진다."
+    ],
+    "answer": 3,
+    "explanation": "혼합물은 성분 물질 각각의 성질을 그대로 지닌 채 섞여 있습니다."
+  },
+  {
+    "id": "u1_048",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "물과 소금물의 가열·냉각 곡선에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "물은 0 ℃에서 얼며, 어는 동안 온도가 일정하다.",
+      "소금물은 물보다 낮은 온도에서 얼기 시작한다.",
+      "소금물은 끓는 동안 물이 기화해 농도가 진해지며 온도가 계속 높아진다.",
+      "물은 소금물보다 더 높은 온도에서 끓기 시작한다."
+    ],
+    "answer": 3,
+    "explanation": "순수한 물은 100 ℃에서 끓고, 소금물은 100 ℃보다 높은 온도에서 끓기 시작합니다."
+  },
+  {
+    "id": "u1_049",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "바닷물에서 식수 얻기, 액체 공기에서 기체 분리, 소줏고리로 소주 얻기에 공통으로 이용된 물질의 특성은?",
+    "choices": [
+      "밀도",
+      "녹는점",
+      "끓는점",
+      "용해도"
+    ],
+    "answer": 2,
+    "explanation": "세 가지 모두 성분 물질의 끓는점 차이를 이용한 증류/분별 증류입니다."
+  },
+  {
+    "id": "u1_050",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "끓는점 차를 이용하여 혼합물을 분리하는 예로 옳은 것은?",
+    "choices": [
+      "모래 속 사금을 흐르는 물에 헹구어 분리한다.",
+      "원유를 휘발유, 등유, 경유 등으로 분리한다.",
+      "혈액을 원심 분리기에 넣어 혈구를 분리한다.",
+      "소금물로 신선한 달걀을 골라낸다."
+    ],
+    "answer": 1,
+    "explanation": "원유의 분별 증류는 끓는점 차를 이용하며, 나머지는 모두 밀도 차를 이용합니다."
+  },
+  {
+    "id": "u1_051",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "바다 유출 기름 제거와 같은 원리(밀도 차)로 분리할 수 없는 혼합물은?",
+    "choices": [
+      "사금 채취하기",
+      "좋은 볍씨 고르기",
+      "신선한 달걀 고르기",
+      "소금과 모래 분리하기"
+    ],
+    "answer": 3,
+    "explanation": "소금과 모래는 물에 대한 용해도 차(거름)를 이용해 분리합니다."
+  },
+  {
+    "id": "u1_052",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "분별 깔때기(서로 섞이지 않는 액체의 밀도 차 이용)로 분리할 수 없는 혼합물은?",
+    "choices": [
+      "물과 식용유",
+      "물과 석유",
+      "물과 에테르",
+      "물과 에탄올"
+    ],
+    "answer": 3,
+    "explanation": "물과 에탄올은 서로 잘 섞이므로 분별 깔때기가 아닌 끓는점 차(증류)로 분리합니다."
+  },
+  {
+    "id": "u1_053",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "소금과 분필 가루의 혼합물을 물에 녹인 뒤 거름 장치로 걸렀을 때, 거름종이 위에 남는 고체(A)와 거른 액을 증발시켜 얻는 고체(B)는?",
+    "choices": [
+      "A: 분필 가루, B: 소금",
+      "A: 소금, B: 분필 가루",
+      "A: 소금, B: 없음",
+      "A: 없음, B: 분필 가루"
+    ],
+    "answer": 0,
+    "explanation": "물에 녹지 않는 분필 가루는 거름종이 위에 남고, 물에 녹은 소금은 통과 후 증발로 얻습니다."
+  },
+  {
+    "id": "u1_054",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "혼합물과 분리할 때 이용하는 방법이 옳게 짝지어진 것은?",
+    "choices": [
+      "물과 에탄올 - 용해도 차",
+      "소금과 나프탈렌 - 용해도 차",
+      "물과 식용유 - 끓는점 차",
+      "천일염 정제 - 밀도 차"
+    ],
+    "answer": 1,
+    "explanation": "소금은 물에, 나프탈렌은 에탄올에 녹는 용해도 차를 이용합니다."
+  },
+  {
+    "id": "u1_055",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "다음 중 혼합물 분리에 이용하는 물질의 특성이 나머지 셋과 다른 것은?",
+    "choices": [
+      "천일염에서 순수한 소금 분리",
+      "소금과 나프탈렌의 분리",
+      "모래와 스타이로폼의 분리",
+      "질산 칼륨과 황산 구리(Ⅱ)의 분리"
+    ],
+    "answer": 2,
+    "explanation": "모래와 스타이로폼은 물에서의 밀도 차를 이용하고, 나머지는 모두 용해도 차를 이용합니다."
+  },
+  {
+    "id": "u1_056",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "고체 A, B 혼합물을 액체에 넣어 밀도 차로 분리하려 할 때, 사용하는 액체의 조건으로 옳은 것은?",
+    "choices": [
+      "A, B를 모두 녹이지 않고, 두 고체의 중간 밀도를 가져야 한다.",
+      "A, B 중 하나만 녹이고, 밀도가 가장 커야 한다.",
+      "A, B를 모두 녹이고, 밀도가 가장 작아야 한다.",
+      "A, B를 모두 녹이지 않고, 밀도가 가장 커야 한다."
+    ],
+    "answer": 0,
+    "explanation": "두 고체를 녹이지 않으면서 중간 밀도를 가진 액체에 넣어야 하나는 뜨고 하나는 가라앉습니다."
+  },
+  {
+    "id": "u1_057",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "불순물이 섞인 질산 칼륨을 재결정하는 올바른 순서는?\n[(가) 거름 장치로 거른다 (나) 순수한 질산 칼륨 획득 (다) 얼음물로 냉각 (라) 뜨거운 물에 모두 녹인다]",
+    "choices": [
+      "(라) → (다) → (가) → (나)",
+      "(다) → (라) → (가) → (나)",
+      "(라) → (가) → (다) → (나)",
+      "(가) → (라) → (다) → (나)"
+    ],
+    "answer": 0,
+    "explanation": "뜨거운 물에 모두 녹인 뒤(라) 냉각해 석출시키고(다) 거름 장치로 걸러(가) 순수한 결정을 얻습니다(나)."
+  },
+  {
+    "id": "u1_058",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "질량이 같은 순금, 왕관, 순은을 물이 가득 찬 항아리에 각각 넣었더니 넘친 물의 부피가 '순금 < 왕관 < 순은'이었다. 옳지 않은 설명은?",
+    "choices": [
+      "순은의 밀도가 가장 작다.",
+      "왕관의 밀도가 순금의 밀도보다 크다.",
+      "넘친 물의 부피는 각 물체의 부피와 같다.",
+      "왕관에는 순금보다 밀도가 작은 물질이 섞여 있다."
+    ],
+    "answer": 1,
+    "explanation": "질량이 같을 때 부피가 클수록 밀도가 작습니다. 밀도는 순금 > 왕관 > 순은이므로 왕관이 순금보다 밀도가 작습니다."
+  },
+  {
+    "id": "u1_059",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "60 ℃에서 물 100 g에 용질 A를 x g 녹인 수용액에 A를 x/3 g 더 녹였더니 포화 용액이 되었다. x는 얼마인가? (단, 60 ℃에서 A의 용해도는 200)",
+    "choices": [
+      "100",
+      "120",
+      "150",
+      "180"
+    ],
+    "answer": 2,
+    "explanation": "x + (1/3)x = (4/3)x = 200 이므로 x = 150입니다."
+  },
+  {
+    "id": "u1_060",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "감압 용기에 탄산음료를 넣고 공기를 빼냈을 때 기포가 더 많이 발생하는 까닭은?",
+    "choices": [
+      "온도가 낮아져 기체의 용해도가 증가하기 때문이다.",
+      "온도가 높아져 기체의 용해도가 감소하기 때문이다.",
+      "압력이 낮아져 기체의 용해도가 감소하기 때문이다.",
+      "압력이 높아져 기체의 용해도가 증가하기 때문이다."
+    ],
+    "answer": 2,
+    "explanation": "공기를 빼내면 압력이 낮아져 이산화 탄소의 용해도가 감소하고 기포가 빠져나옵니다."
+  },
+  {
+    "id": "u1_061",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "20 ℃ 물 50 g에 A 25 g을 넣었더니 5 g이 남았고, 물 20 g에 B 4 g을 넣었더니 포화되었다. 옳은 설명은?",
+    "choices": [
+      "A의 용해도는 40이고, B의 용해도는 20이다.",
+      "A의 용해도는 50이고, B의 용해도는 20이다.",
+      "A보다 B의 용해도가 더 크다.",
+      "물 100 g에 B 25 g을 넣으면 모두 녹는다."
+    ],
+    "answer": 0,
+    "explanation": "A는 물 50 g에 20 g 녹으므로 물 100 g에 40 g(용해도 40), B는 물 20 g에 4 g이므로 용해도 20입니다."
+  },
+  {
+    "id": "u1_062",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "온도별 질산 나트륨 용해도가 60 ℃에서 125.0, 40 ℃에서 105.0일 때, 60 ℃ 물 100 g에 질산 나트륨 125 g을 녹인 후 40 ℃로 식히면 석출되는 질량은?",
+    "choices": [
+      "10 g",
+      "20 g",
+      "30 g",
+      "105 g"
+    ],
+    "answer": 1,
+    "explanation": "두 온도의 용해도 차이인 125.0 - 105.0 = 20 g이 결정으로 석출됩니다."
+  },
+  {
+    "id": "u1_063",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "60 ℃ 질산 칼륨 포화 수용액 105 g을 20 ℃로 냉각할 때 석출되는 질산 칼륨의 질량은? (용해도: 60 ℃=110.0, 20 ℃=31.6)",
+    "choices": [
+      "15.8 g",
+      "39.2 g",
+      "55.0 g",
+      "78.4 g"
+    ],
+    "answer": 1,
+    "explanation": "60 ℃ 포화 수용액 210 g(물 100+용질 110)의 절반인 105 g에는 물 50 g+용질 55 g이 있습니다. 20 ℃ 물 50 g엔 15.8 g만 녹으므로 55 - 15.8 = 39.2 g이 석출됩니다."
+  },
+  {
+    "id": "u1_064",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "밀도가 LNG 0.00075, 공기 0.00121, LPG 0.00186 (g/cm³)일 때, 가스 누출 경보기의 올바른 설치 위치는?",
+    "choices": [
+      "LNG: 위쪽(천장), LPG: 아래쪽(바닥)",
+      "LNG: 아래쪽(바닥), LPG: 위쪽(천장)",
+      "LNG·LPG 모두 위쪽(천장)",
+      "LNG·LPG 모두 아래쪽(바닥)"
+    ],
+    "answer": 0,
+    "explanation": "LNG는 공기보다 밀도가 작아 위로 뜨고, LPG는 공기보다 밀도가 커서 아래로 가라앉습니다."
+  },
+  {
+    "id": "u1_065",
+    "unit": 1,
+    "subunit": "1-1. 물질의 특성",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "온도별 물질의 상태가 '온도 < 녹는점(㉠)', '녹는점 < 온도 < 끓는점(㉡)', '끓는점 < 온도(㉢)'일 때 ㉠~㉢을 순서대로 나열하면?",
+    "choices": [
+      "고체 - 액체 - 기체",
+      "고체 - 기체 - 액체",
+      "액체 - 고체 - 기체",
+      "기체 - 액체 - 고체"
+    ],
+    "answer": 0,
+    "explanation": "녹는점 미만은 고체, 녹는점~끓는점 사이는 액체, 끓는점 초과는 기체 상태로 존재합니다."
+  },
+  {
+    "id": "u1_066",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "80 ℃ 물 100 g에 질산 칼륨과 질산 나트륨을 각각 50 g씩 녹인 후 20 ℃로 냉각해 거르면 거름종이 위에 남는 물질과 질량은? (20 ℃ 용해도: 질산 칼륨 31.6, 질산 나트륨 88)",
+    "choices": [
+      "질산 칼륨 18.4 g",
+      "질산 칼륨 31.6 g",
+      "질산 나트륨 38.0 g",
+      "질산 칼륨 18.4 g + 질산 나트륨 38 g"
+    ],
+    "answer": 0,
+    "explanation": "질산 나트륨(용해도 88)은 50 g이 모두 녹아 있고, 질산 칼륨만 50 - 31.6 = 18.4 g 석출됩니다."
+  },
+  {
+    "id": "u1_067",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "에탄올에 플라스틱 A~C를 넣었더니 모두 가라앉았다. 물을 조금 넣자 A가 뜨고, 물을 더 넣자 B가 떴다. 옳지 않은 설명은?",
+    "choices": [
+      "밀도 차를 이용한 분리이다.",
+      "A~C의 밀도는 모두 에탄올보다 크다.",
+      "밀도 크기는 A < B < C 순이다.",
+      "에탄올에 물을 넣을수록 용액의 밀도가 감소한다."
+    ],
+    "answer": 3,
+    "explanation": "물은 에탄올보다 밀도가 크므로, 물을 넣을수록 용액의 밀도가 '증가'하여 플라스틱이 차례로 떠오릅니다."
+  },
+  {
+    "id": "u1_068",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "원유 증류탑에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "원유는 여러 물질이 섞인 혼합물이다.",
+      "끓는점 차를 이용하여 분리한다.",
+      "증류탑 위로 올라갈수록 온도가 낮다.",
+      "끓는점이 높은 물질일수록 증류탑 위쪽에서 분리된다."
+    ],
+    "answer": 3,
+    "explanation": "증류탑은 위로 갈수록 온도가 낮으므로 끓는점이 '낮은' 물질이 위쪽에서 분리됩니다."
+  },
+  {
+    "id": "u1_069",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "사탕수수 즙에서 (가) 물만 증발 → (나) 냉각해 가라앉은 설탕 결정 분리 → (다) 물에 녹였다가 다시 냉각해 순수 결정 획득. (가)~(다)에 이용된 특성은?",
+    "choices": [
+      "끓는점 차 → 밀도 차 → 용해도 차",
+      "용해도 차 → 끓는점 차 → 밀도 차",
+      "녹는점 차 → 밀도 차 → 끓는점 차",
+      "밀도 차 → 용해도 차 → 끓는점 차"
+    ],
+    "answer": 0,
+    "explanation": "(가) 증발=끓는점 차, (나) 가라앉은 결정 분리=밀도 차, (다) 재결정=온도에 따른 용해도 차입니다."
+  },
+  {
+    "id": "u1_070",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "-10 ℃ 추운 겨울날 거의 다 쓴 LPG 통 속에 액체 상태로 주로 남아 있는 물질은? (끓는점: 뷰테인 -0.5 ℃, 프로페인 -42.1 ℃)",
+    "choices": [
+      "뷰테인 (끓는점이 -10 ℃보다 높아 액체로 남음)",
+      "프로페인 (끓는점이 -10 ℃보다 낮아 액체로 남음)",
+      "뷰테인 (끓는점이 낮아 먼저 기화하지 못함)",
+      "두 기체가 같은 비율로 액체로 남음"
+    ],
+    "answer": 0,
+    "explanation": "-10 ℃에서 프로페인은 기체로 먼저 빠져나가고, 끓는점이 -0.5 ℃인 뷰테인은 액체로 통 속에 남습니다."
+  },
+  {
+    "id": "u1_071",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "좋은 볍씨와 쭉정이를 소금물에 넣었더니 둘 다 가라앉았다. 좋은 볍씨만 분리하려면 어떻게 해야 하는가?",
+    "choices": [
+      "소금을 더 녹여 소금물의 밀도를 크게 한다.",
+      "물을 더 부어 소금물의 밀도를 작게 한다.",
+      "소금물을 끓여 끓는점을 높인다.",
+      "거름종이로 걸러낸다."
+    ],
+    "answer": 0,
+    "explanation": "소금을 더 녹여 소금물의 밀도를 쭉정이와 좋은 볍씨의 중간 정도로 높이면 밀도가 작은 쭉정이가 떠오릅니다."
+  },
+  {
+    "id": "u1_072",
+    "unit": 1,
+    "subunit": "1-2. 혼합물의 분리",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "물에는 A만 녹고, 에탄올에는 B만 녹으며, C는 둘 다 녹지 않는다. 에탄올에 녹여 거른 뒤 거른 액 증발(㉠) → 남은 고체를 물에 녹여 거름종이 위(㉡) → 거른 액 증발(㉢)하면?",
+    "choices": [
+      "㉠ B, ㉡ C, ㉢ A",
+      "㉠ A, ㉡ C, ㉢ B",
+      "㉠ B, ㉡ A, ㉢ C",
+      "㉠ C, ㉡ B, ㉢ A"
+    ],
+    "answer": 0,
+    "explanation": "에탄올 통과=B(㉠), 물에도 안 녹아 거름종이에 남음=C(㉡), 물 통과=A(㉢)입니다."
+  }
+]

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👩‍🏫 교사 대시보드 — 사이언스 몬스터즈: 물음표 춘천</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .topbar h1 { font-size: 22px; color: #fde047; }
+    .topbar p { font-size: 13px; color: #94a3b8; margin-top: 3px; }
+    .conn-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    input, select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { background: #3b82f6; color: #fff; }
+    .btn.success { background: #10b981; color: #fff; }
+    .btn.danger { background: #ef4444; color: #fff; }
+    .btn.amber { background: #f59e0b; color: #0f172a; }
+    .btn.ghost { background: #334155; color: #e2e8f0; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .badge.ok { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .badge.cloud { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: #1e293b;
+      border: 1.5px solid #334155;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .card h2 { font-size: 16px; color: #e2e8f0; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .unit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .unit-toggle {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      cursor: pointer;
+      text-align: left;
+      font-size: 12.5px;
+    }
+    .unit-toggle.open { border-color: #10b981; background: #064e3b; color: #ecfdf5; }
+    .unit-toggle b { display: block; font-size: 13px; margin-bottom: 2px; }
+
+    .raid-box { background: #450a0a; border: 2px solid #ef4444; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .hp-track { height: 14px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .hp-fill { height: 100%; background: linear-gradient(90deg, #facc15, #ef4444); transition: width 0.3s; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: #0f172a; border: 1.5px solid #334155; border-radius: 12px; padding: 12px; text-align: center; }
+    .kpi .val { font-size: 24px; font-weight: 900; color: #38bdf8; }
+    .kpi .lbl { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; font-size: 12px; background: #0f172a; }
+    tr:hover td { background: rgba(59, 130, 246, 0.08); }
+
+    .ticker-row { display: flex; gap: 8px; margin-top: 12px; }
+    .ticker-row input { flex: 1; }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>👩‍🏫 사이언스 몬스터즈 — 교사 실시간 관리 대시보드</h1>
+        <p>학급 진도별 단원 해금 · 5분 돌발 보스 레이드 발동 · 반 30명 실시간 학습 현황 &amp; 도감 모니터링</p>
+      </div>
+      <div class="conn-bar">
+        <span id="conn-badge" class="badge ok">🟢 로컬 멀티탭 실시간 연동</span>
+        <input id="inp-class" value="2-3" style="width:90px;font-weight:800;text-align:center;" title="학급 코드" />
+        <input id="inp-fb" placeholder="Firebase DB URL (비우면 로컬 멀티탭 테스트)" style="width:270px;" />
+        <input id="inp-tkey" type="password" placeholder="교사 코드" style="width:110px;" title="Firebase 콘솔 config/teacherKey에 넣어 둔 교사 코드" />
+        <button class="btn primary" onclick="connectRoom()">연결/적용</button>
+        <a href="index.html" target="_blank" class="btn ghost" style="text-decoration:none;">🎮 학생 게임 열기</a>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" id="kpi-online">0명</div><div class="lbl">현재 실시간 접속 학생</div></div>
+      <div class="kpi"><div class="val" id="kpi-dex">0종</div><div class="lbl">학급 평균 도감 등록 (최대 200)</div></div>
+      <div class="kpi"><div class="val" id="kpi-sgrade">0회</div><div class="lbl">가상실험 S등급 누적</div></div>
+      <div class="kpi"><div class="val" id="kpi-review">0회</div><div class="lbl">오답노트 복습 정화 누적</div></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: UNIT LOCK / UNLOCK -->
+      <div class="card">
+        <h2>
+          <span>🔒 수업 진도별 지역 해금 / 잠금</span>
+          <span style="display:flex;gap:6px;">
+            <button class="btn success" onclick="setUnitPreset('all')">전체 해금</button>
+            <button class="btn ghost" onclick="setUnitPreset('u1')">1단원만 해금</button>
+          </span>
+        </h2>
+        <p style="font-size:12.5px;color:#94a3b8;margin-bottom:10px;">
+          버튼을 클릭하면 학생들의 월드맵·포털이 실시간으로 잠기거나 해금됩니다!
+        </p>
+        <div id="unit-grid" class="unit-grid"></div>
+
+        <div class="ticker-row">
+          <input id="inp-announce" placeholder="전광판 공지 입력 (예: 5분 뒤 정리하고 발표합니다!)" />
+          <button class="btn amber" onclick="sendAnnounce()">📢 학급 전광판 전송</button>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #334155;">
+          <div style="font-size:12.5px;font-weight:800;color:#cbd5e1;margin-bottom:6px;">🌦️ 교사 원클릭 실시간 날씨 &amp; 유성우 이벤트 발동:</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn ghost" onclick="setWeather('auto')">🔄 자동 순환</button>
+            <button class="btn ghost" onclick="setWeather('sunny')">☀️ 맑음</button>
+            <button class="btn amber" onclick="setWeather('sunset')">🌅 노을</button>
+            <button class="btn primary" onclick="setWeather('rain')">🌧️ 비 (수생몬 UP!)</button>
+            <button class="btn danger" onclick="setWeather('meteor')">🌠 유성우 이벤트! (우주몬 UP!)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: 5-MIN RAID BOSS -->
+      <div class="card">
+        <h2><span>⚡ 교사 원클릭 5분 돌발 보스 레이드</span></h2>
+        <p style="font-size:12.5px;color:#94a3b8;margin-bottom:10px;">
+          수업 마무리 5분! 발동하면 반 30명 화면 상단에 긴급 레이드 배너가 뜨고, 모두 함께 과학 문제를 풀어 보스 공유 HP를 깎습니다.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <select id="raid-boss">
+            <option value="050|폭주한 코스모트론">⚡ 폭주한 코스모트론 (물리 전설)</option>
+            <option value="099|폭주한 알케미온">🧪 폭주한 알케미온 (화학 전설)</option>
+            <option value="150|폭주한 가이아온">🌿 폭주한 가이아온 (생물 전설)</option>
+            <option value="200|폭주한 코스모돈">🌌 폭주한 코스모돈 (지구 전설)</option>
+          </select>
+          <select id="raid-unit">
+            <option value="all">출제 범위: 1~8단원 통합</option>
+            <option value="1">Ⅰ단원: 물질의 특성</option>
+            <option value="2">Ⅱ단원: 지권의 변화</option>
+            <option value="3">Ⅲ단원: 빛과 파동</option>
+            <option value="4">Ⅳ단원: 물질의 구성</option>
+            <option value="5">Ⅴ단원: 식물과 에너지</option>
+            <option value="6">Ⅵ단원: 동물과 에너지</option>
+            <option value="7">Ⅶ단원: 전기와 자기</option>
+            <option value="8">Ⅷ단원: 별과 우주</option>
+          </select>
+          <select id="raid-hp">
+            <option value="1200">공유 HP: 1,200 (소규모/테스트)</option>
+            <option value="2500" selected>공유 HP: 2,500 (표준 30명)</option>
+            <option value="4500">공유 HP: 4,500 (고난도 30명)</option>
+          </select>
+          <select id="raid-min">
+            <option value="3">제한시간: 3분</option>
+            <option value="5" selected>제한시간: 5분</option>
+            <option value="10">제한시간: 10분</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn danger" style="flex:1;" onclick="launchRaid()">🚨 지금 돌발 보스 레이드 발동!</button>
+          <button class="btn ghost" onclick="stopRaid()">⏹️ 종료</button>
+        </div>
+        <div id="raid-status"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: LIVE 30-STUDENT TABLE -->
+    <div class="card" style="margin-bottom:16px;">
+      <h2>
+        <span>👥 실시간 접속 학생 현황 (학급: <span id="lbl-class">2-3</span>반)</span>
+        <span style="font-size:12px;color:#94a3b8;">500ms마다 자동 새로고침</span>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>학생 이름</th>
+              <th>장착 칭호</th>
+              <th>현재 위치</th>
+              <th>도감 (200종)</th>
+              <th>가상실험 S등급</th>
+              <th>결투장 승수</th>
+              <th>오답 복습</th>
+              <th>보유 코인</th>
+            </tr>
+          </thead>
+          <tbody id="student-tbody">
+            <tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:24px;">아직 접속한 학생이 없습니다. [🎮 학생 게임 열기]로 게임을 실행해 보세요!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 1-YEAR CUMULATIVE GRADEBOOK & EXCEL CSV EXPORT -->
+    <div class="card">
+      <h2>
+        <span>📚 1년 누적 학급 성적부 &amp; 수행평가 리포트 (오프라인 학생 포함 · 출석번호 저장)</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn ghost" onclick="refreshRoster()">🔄 성적부 새로고침</button>
+          <button class="btn success" onclick="exportCsv()">📊 엑셀(CSV) 성적표 다운로드</button>
+        </span>
+      </h2>
+      <p style="font-size:12.5px;color:#94a3b8;margin-bottom:10px;">
+        출석번호 + 4자리 PIN으로 로그인한 학생들의 1년 치 누적 기록입니다. 학생이 비밀번호를 잊어버리면 오른쪽 <b>[🔑 PIN 초기화]</b>를 눌러 주세요!
+      </p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>이름</th>
+              <th>도감 (200종)</th>
+              <th>코어 (8)</th>
+              <th>Ⅰ~Ⅷ 가상실험 등급</th>
+              <th>오답 복습</th>
+              <th>결투 승수</th>
+              <th>보유 코인</th>
+              <th>마지막 저장</th>
+              <th>계정 관리</th>
+            </tr>
+          </thead>
+          <tbody id="roster-tbody">
+            <tr><td colspan="10" style="text-align:center;color:#94a3b8;padding:22px;">아직 번호로 저장된 학생이 없습니다. 학생 화면에서 학급·출석번호·PIN으로 로그인하면 자동 기록됩니다!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/firebase_config.js"></script>
+  <script src="js/realtime.js"></script>
+  <script>
+    const UNIT_META = [
+      { id: 1, label: 'Ⅰ. 연금 시장 (물질의 특성)' },
+      { id: 2, label: 'Ⅱ. 지층 산맥 (지권의 변화)' },
+      { id: 3, label: 'Ⅲ. 무지개 호수 (빛과 파동)' },
+      { id: 4, label: 'Ⅳ. 블록 섬 (물질의 구성)' },
+      { id: 5, label: 'Ⅴ. 초록 들판 (식물과 에너지)' },
+      { id: 6, label: 'Ⅵ. 숨결 경기장 (동물과 에너지)' },
+      { id: 7, label: 'Ⅶ. 번개 댐 (전기와 자기)' },
+      { id: 8, label: 'Ⅷ. 별빛 고원 (별과 우주)' },
+      { id: 'daeryong', label: '🏔️ 최종장: 대룡산 코어 탑' }
+    ];
+
+    const ZONE_NAMES = {
+      plaza: '🏛️ 중앙 광장', market: '🪙 Ⅰ.연금 시장', unit2: '🪨 Ⅱ.지층 산맥', unit3: '🌈 Ⅲ.무지개 호수',
+      unit4: '🧱 Ⅳ.블록 섬', unit5: '🌿 Ⅴ.초록 들판', unit6: '🏟️ Ⅵ.숨결 경기장', unit7: '⚡ Ⅶ.번개 댐',
+      unit8: '🌌 Ⅷ.별빛 고원', daeryong: '🏔️ 대룡산 코어 탑', indoor_trade: '🔄 교환소', indoor_arena: '⚔️ 결투장',
+      indoor_pharmacy: '🧪 용액 약방', indoor_field_lab: '🔬 1단원 실험실', indoor_core_lab: '🏛️ 코어 연구소', indoor_shop: '🛍️ 상점'
+    };
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function connectRoom() {
+      const code = document.getElementById('inp-class').value.trim() || '2-3';
+      const url = document.getElementById('inp-fb').value.trim();
+      const tkey = document.getElementById('inp-tkey').value.trim();
+      Realtime.init(code, url);
+      document.getElementById('lbl-class').textContent = code;
+      const badge = document.getElementById('conn-badge');
+      if (Realtime.isCloud()) {
+        badge.className = 'badge cloud';
+        badge.textContent = '☁️ 연결 중…';
+        let ok = true;
+        if (Realtime.isSecure()) {
+          ok = tkey ? await Realtime.teacherLogin(tkey) : false;
+          if (ok) sessionStorage.setItem('sm_teacher_key', tkey);
+        }
+        badge.textContent = ok ? '☁️ Firebase 클라우드 연동 · 교사 인증됨' : '🔒 교사 코드를 입력하고 [연결/적용]을 누르세요';
+        if (!ok) badge.className = 'badge';
+      } else {
+        badge.className = 'badge ok';
+        badge.textContent = '🟢 로컬 멀티탭 실시간 연동';
+      }
+      renderAll();
+      refreshRoster();
+    }
+
+    function toggleUnit(id) {
+      const st = Object.assign({ unlockedUnits: [1,2,3,4,5,6,7,8], daeryongOpen: true }, Realtime.getRoom().settings || {});
+      if (id === 'daeryong') {
+        st.daeryongOpen = !st.daeryongOpen;
+      } else {
+        const list = new Set(st.unlockedUnits || []);
+        if (list.has(id)) list.delete(id);
+        else list.add(id);
+        st.unlockedUnits = Array.from(list).sort((a, b) => a - b);
+      }
+      Realtime.teacherUpdateSettings(st);
+      renderAll();
+      refreshRoster();
+    }
+
+    function setUnitPreset(mode) {
+      const st = mode === 'all'
+        ? { unlockedUnits: [1,2,3,4,5,6,7,8], daeryongOpen: true }
+        : { unlockedUnits: [1], daeryongOpen: false };
+      Realtime.teacherUpdateSettings(st);
+      Realtime.announce(mode === 'all' ? '🔓 선생님이 전 1~8단원과 대룡산 코어 탑을 개방했습니다!' : '🔒 선생님이 Ⅰ단원(연금 시장) 집중 학습 모드로 설정했습니다!');
+      renderAll();
+      refreshRoster();
+    }
+
+    function sendAnnounce() {
+      const inp = document.getElementById('inp-announce');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      Realtime.announce(`👩‍🏫 [선생님 공지] ${txt}`);
+      inp.value = '';
+    }
+
+    function setWeather(mode) {
+      Realtime.teacherSetWeather(mode);
+      renderAll();
+    }
+
+    function launchRaid() {
+      const [bossId, bossName] = document.getElementById('raid-boss').value.split('|');
+      const unit = document.getElementById('raid-unit').value;
+      const hp = parseInt(document.getElementById('raid-hp').value, 10);
+      const min = parseInt(document.getElementById('raid-min').value, 10);
+      Realtime.teacherStartRaid(bossId, bossName, unit === 'all' ? 'all' : Number(unit), hp, min);
+      renderAll();
+      refreshRoster();
+    }
+
+    function stopRaid() {
+      Realtime.teacherStopRaid();
+      renderAll();
+      refreshRoster();
+    }
+
+    function renderAll() {
+      const r = Realtime.getRoom();
+      const st = r.settings || { unlockedUnits: [1,2,3,4,5,6,7,8], daeryongOpen: true };
+
+      // 1. Unit toggles
+      document.getElementById('unit-grid').innerHTML = UNIT_META.map(u => {
+        const open = u.id === 'daeryong' ? st.daeryongOpen !== false : (st.unlockedUnits || []).includes(u.id);
+        return `<button class="unit-toggle ${open ? 'open' : ''}" onclick="toggleUnit(${typeof u.id === 'string' ? `'${u.id}'` : u.id})">
+          <b>${open ? '🔓 해금됨' : '🔒 잠금'}</b>
+          ${u.label}
+        </button>`;
+      }).join('');
+
+      // 2. Raid live status
+      const rd = r.raid;
+      const raidEl = document.getElementById('raid-status');
+      if (rd && rd.active && rd.endsAt > Date.now() && rd.hp > 0) {
+        const pct = Math.round((rd.hp / rd.maxHp) * 100);
+        const sec = Math.max(0, Math.ceil((rd.endsAt - Date.now()) / 1000));
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        const contribs = Object.values(rd.contributors || {}).sort((a, b) => b.dmg - a.dmg).slice(0, 5);
+        raidEl.innerHTML = `
+          <div class="raid-box">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;">
+              <span>🔥 ${rd.bossName} 진행 중!</span>
+              <span style="color:#fde047;">남은시간 ${mm}:${ss}</span>
+            </div>
+            <div class="hp-track"><div class="hp-fill" style="width:${pct}%;"></div></div>
+            <div style="font-size:12.5px;color:#fecaca;">공유 HP: <b>${rd.hp} / ${rd.maxHp} (${pct}%)</b></div>
+            <div style="font-size:12px;margin-top:6px;color:#fef08a;">
+              기여도 TOP: ${contribs.length ? contribs.map((c, i) => `${i+1}.${esc(c.name)}(${c.dmg})`).join(' · ') : '공격 대기 중…'}
+            </div>
+          </div>`;
+      } else {
+        raidEl.innerHTML = `<div style="margin-top:10px;font-size:12.5px;color:#94a3b8;">현재 진행 중인 돌발 레이드가 없습니다.</div>`;
+      }
+
+      // 3. Online students
+      const players = Realtime.getOnlinePlayers(true);
+      document.getElementById('kpi-online').textContent = `${players.length}명`;
+      const avgDex = players.length ? Math.round(players.reduce((s, p) => s + (p.caughtCount || 0), 0) / players.length) : 0;
+      const sumS = players.reduce((s, p) => s + (p.sGrades || 0), 0);
+      const sumRev = players.reduce((s, p) => s + (p.reviewedCount || 0), 0);
+      document.getElementById('kpi-dex').textContent = `${avgDex}종`;
+      document.getElementById('kpi-sgrade').textContent = `${sumS}회`;
+      document.getElementById('kpi-review').textContent = `${sumRev}회`;
+
+      const tbody = document.getElementById('student-tbody');
+      if (!players.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:24px;">아직 접속한 학생이 없습니다. 같은 학급 코드로 학생 게임을 열어 보세요!</td></tr>';
+      } else {
+        tbody.innerHTML = players
+          .sort((a, b) => (b.caughtCount || 0) - (a.caughtCount || 0))
+          .map(p => `<tr>
+            <td><b>${esc(p.name)}</b></td>
+            <td><span style="background:#334155;color:#fde047;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:700;">${p.title || '견습 연구원'}</span></td>
+            <td>${ZONE_NAMES[p.zone] || p.zone}</td>
+            <td><b>${p.caughtCount || 0}</b> / 200</td>
+            <td>${p.sGrades || 0}개</td>
+            <td>${p.duelWins || 0}승</td>
+            <td>${p.reviewedCount || 0}회</td>
+            <td>🪙 ${p.coins || 0}</td>
+          </tr>`)
+          .join('');
+      }
+    }
+
+    let cachedRoster = [];
+
+    function fmtTime(ts) {
+      if (!ts) return '-';
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    async function refreshRoster() {
+      const code = Realtime.getClassCode();
+      cachedRoster = await Realtime.listClassSaves(code);
+      const tbody = document.getElementById('roster-tbody');
+      if (!cachedRoster.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#94a3b8;padding:22px;">아직 번호로 저장된 학생이 없습니다. 학생 화면에서 학급·출석번호·PIN으로 로그인하면 자동 기록됩니다!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cachedRoster.map(r => {
+        const s = r.state || {};
+        const dex = (s.caughtIds || []).length;
+        const cores = (s.clearedUnits || []).length;
+        const lg = s.labGrades || {};
+        const labSummary = [1,2,3,4,5,6,7,8].map(u => lg[u] ? `${u}:${lg[u]}` : '').filter(Boolean).join(' ') || '-';
+        return `<tr>
+          <td><b>${esc(r.studentNo)}번</b></td>
+          <td><b>${esc(r.playerName || s.playerName || '연구원')}</b></td>
+          <td><b>${dex}</b>/200 (${Math.round((dex/200)*100)}%)</td>
+          <td>${cores}/8</td>
+          <td style="font-size:12px;color:#fde047;">${labSummary}</td>
+          <td>${s.reviewedCount || 0}회</td>
+          <td>${s.duelWins || 0}승 ${s.duelLosses || 0}패</td>
+          <td>🪙 ${s.coins || 0}</td>
+          <td style="font-size:12px;color:#94a3b8;">${fmtTime(r.updatedAt)}</td>
+          <td>${r.pinReset
+            ? '<span class="badge ok">초기화됨</span>'
+            : `<button class="btn ghost" style="padding:4px 8px;font-size:11.5px;" onclick="resetStudentPin('${esc(r.studentNo)}', '${esc(r.playerName || '').replace(/'/g, '')}')">🔑 PIN 초기화</button>`}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function resetStudentPin(no, name) {
+      if (!confirm(`${Realtime.getClassCode()}반 ${no}번 ${name} 학생의 4자리 PIN을 초기화할까요?\n다음 로그인 시 학생이 새 4자리 PIN을 입력해 바로 접속할 수 있습니다.`)) return;
+      const ok = await Realtime.teacherResetPin(Realtime.getClassCode(), no);
+      alert(ok ? `✅ ${no}번 ${name} 학생의 PIN이 초기화되었습니다!` : '⚠️ 초기화하지 못했습니다. 교사 코드로 연결되어 있는지 확인해 주세요.');
+      refreshRoster();
+    }
+
+    function exportCsv() {
+      if (!cachedRoster.length) {
+        alert('내보낼 누적 저장 학생 데이터가 아직 없습니다! (학생들이 출석번호+PIN으로 로그인하면 자동 누적됩니다)');
+        return;
+      }
+      const headers = [
+        '학급', '출석번호', '학생이름', '장착칭호', '도감등록수(200)', '도감달성률(%)',
+        '정화코어(8)', '1단원실험', '2단원실험', '3단원실험', '4단원실험', '5단원실험', '6단원실험', '7단원실험', '8단원실험',
+        '실험S등급수', '오답복습수', '결투승수', '결투패수', '보유코인', '보유칭호수', '마지막저장시각'
+      ];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = cachedRoster.map(r => {
+        const s = r.state || {};
+        const lg = s.labGrades || {};
+        const dex = (s.caughtIds || []).length;
+        const sCnt = Object.values(lg).filter(g => g === 'S').length;
+        return [
+          r.classCode || Realtime.getClassCode(),
+          r.studentNo,
+          r.playerName || s.playerName || '',
+          s.equippedTitle || '견습 연구원',
+          dex,
+          Math.round((dex / 200) * 100),
+          (s.clearedUnits || []).length,
+          lg[1] || '', lg[2] || '', lg[3] || '', lg[4] || '', lg[5] || '', lg[6] || '', lg[7] || '', lg[8] || '',
+          sCnt,
+          s.reviewedCount || 0,
+          s.duelWins || 0,
+          s.duelLosses || 0,
+          s.coins || 0,
+          (s.titles || []).length,
+          fmtTime(r.updatedAt)
+        ].map(esc).join(',');
+      });
+      // UTF-8 BOM (\uFEFF) ensures Korean displays cleanly in Microsoft Excel!
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `사이언스몬스터즈_${Realtime.getClassCode()}반_성적표_${today}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedCode = localStorage.getItem('sm_class_code') || (window.FIREBASE_CONFIG && FIREBASE_CONFIG.defaultClassCode) || '2-3';
+      const savedUrl = localStorage.getItem('sm_firebase_url') || (window.FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL) || '';
+      document.getElementById('inp-class').value = savedCode;
+      document.getElementById('inp-fb').value = savedUrl;
+      document.getElementById('inp-tkey').value = sessionStorage.getItem('sm_teacher_key') || '';
+      Realtime.onUpdate(renderAll);
+      connectRoom();
+      setInterval(renderAll, 1000);
+      // 성적부는 학생 30명의 전체 저장 기록을 받으므로 1분 간격 (필요하면 [🔄 새로고침] 버튼)
+      setInterval(refreshRoster, 60000);
+    });
+  </script>
+</body>
+</html>

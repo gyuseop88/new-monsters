@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>사이언스 몬스터즈 — 물음표 춘천 (MVP)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- START / HERO SELECT SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="start-card">
+      <div class="title-badge">중2 과학 오픈월드 RPG · MVP</div>
+      <h1>사이언스 몬스터즈<br><span>물음표 춘천</span></h1>
+      <p class="subtitle">
+        춘천의 자연법칙을 지키던 <strong>사이언스 코어</strong>가 8조각으로 부서졌다!<br>
+        자전거를 타고 <strong>Ⅰ단원 연금 시장</strong>의 가짜 금화 사건과 화학 몬스터들을 정화하자.
+      </p>
+
+      <div class="select-section">
+        <h3>1. 견습 연구원 선택 (캐릭터 외형)</h3>
+        <div id="hero-grid" class="hero-grid"></div>
+      </div>
+
+      <div class="select-section">
+        <h3>2. 첫 파트너 몬스터 선택 (캐릭터와 별개로 자유 선택!)</h3>
+        <div id="starter-grid" class="starter-grid"></div>
+      </div>
+
+      <div class="select-section name-input-section">
+        <h3>3. 학생 계정 로그인 / 1년 자동 저장 (다른 태블릿에서도 이어하기!)</h3>
+        <div class="name-input-row" style="gap:8px;">
+          <input type="text" id="class-code-input" maxlength="10" value="2-3" placeholder="학급 (예: 2-3)" style="max-width:110px;font-weight:800;text-align:center;" title="학급 코드" />
+          <input type="text" id="student-no-input" maxlength="6" placeholder="출석번호 (예: 07)" style="max-width:130px;font-weight:800;text-align:center;" title="출석 번호" />
+          <input type="text" id="hero-name-input" maxlength="10" placeholder="내 이름 (예: 김민우)" style="min-width:150px;" />
+          <input type="password" id="student-pin-input" maxlength="4" inputmode="numeric" placeholder="PIN 4자리" style="max-width:120px;font-weight:800;text-align:center;" title="4자리 비밀번호 (다른 친구 보호용)" />
+        </div>
+        <div id="login-status-msg" class="name-hint" style="margin-top:6px;">
+          ☁️ <b>학급 + 번호 + 4자리 PIN</b>을 입력하면 1년 내내 다른 태블릿·집 PC에서도 내 도감과 기록이 그대로 이어집니다!
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="btn-continue" class="btn primary lg">☁️ 내 번호로 이어하기</button>
+        <button id="btn-start-new" class="btn accent lg">✨ 새 모험 시작하기</button>
+        <a href="teacher.html" target="_blank" class="btn ghost lg" style="text-decoration:none;border:2px solid #cbd5e1;color:#334155;">👩‍🏫 교사 대시보드</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <!-- TOP HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <img id="hud-hero-img" class="hud-avatar" alt="hero" />
+        <div class="hud-player-info">
+          <div class="hud-name-row">
+            <strong id="hud-hero-name">시후</strong>
+            <span id="hud-title-badge" class="title-pill">견습 연구원</span>
+            <span id="hud-zone-badge" class="zone-badge">중앙 광장</span>
+          </div>
+          <div class="hud-stats-row">
+            <span>🪙 <b id="hud-coins">150</b></span>
+            <span class="hud-item-stat"><img src="assets/sprites/item_ball_basic.png" alt="기본볼" /><b id="hud-balls">5</b></span>
+            <span class="hud-item-stat"><img src="assets/sprites/item_ball_chemistry.png" alt="화학볼" /><b id="hud-chem-balls">0</b></span>
+            <span class="hud-item-stat"><img src="assets/sprites/item_evo_crystal.png" alt="진화결정" /><b id="hud-evo-stone">0</b></span>
+            <span class="hud-item-stat"><img src="assets/sprites/item_core_frag.png" alt="코어" />코어 <b id="hud-cores">0</b>/8</span>
+            <span title="결투장 전적">⚔️ <b id="hud-duel-rec">0승 0패</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-quest" id="hud-quest-box">
+        <span class="quest-tag">현재 목표</span>
+        <span id="hud-quest-text">동쪽 길로 이동해 연금 시장의 이상 현상을 조사하자!</span>
+      </div>
+
+      <div class="hud-buttons">
+        <button class="btn sm" id="btn-bike" title="자전거 탑승/하차 (B)">🚲 자전거 <span id="bike-state">OFF</span></button>
+        <button class="btn sm" id="btn-tools" title="낚시대(F) · 잠자리채(G) 인벤토리 & 업그레이드">🎒 도구</button>
+        <button class="btn sm" id="btn-party">🐾 파티</button>
+        <button class="btn sm" id="btn-dex">📖 도감</button>
+        <button class="btn sm" id="btn-notes">📝 오답노트</button>
+        <button class="btn sm" id="btn-records">🔬 연구기록</button>
+        <button class="btn sm" id="btn-missions">📋 미션</button>
+        <button class="btn sm" id="btn-gacha">🎰 뽑기</button>
+        <button class="btn sm" id="btn-ranking">🏆 랭킹</button>
+        <button class="btn sm" id="btn-card" title="내 연구원 트레이너 카드 PNG 저장">🪪 카드</button>
+        <button class="btn sm" id="btn-map-jump" title="물음표 춘천 전체지도 켜기/끄기 (M)">🗺️ 전체지도 (M)</button>
+        <button class="btn sm" id="btn-bgm">🎵 BGM ON</button>
+        <button class="btn sm" id="btn-sfx">🔊 효과음ON</button>
+        <button class="btn sm" id="btn-logout" title="저장 후 로그아웃 (공용 태블릿은 수업 끝에 꼭!)">🚪 로그아웃</button>
+      </div>
+    </header>
+
+    <!-- LIVE CLASSROOM TICKER & TEACHER RAID BANNER -->
+    <div id="live-ticker-bar" class="live-ticker-bar">
+      <span id="hud-online-count" class="online-pill">2-3반 · 🟢 1명 접속</span>
+      <span class="ticker-icon">📢</span>
+      <span id="live-ticker-text" class="ticker-text">물음표 춘천 학급 광장에 오신 것을 환영합니다! 1~8단원 &amp; 200종 도감에 도전해 보세요!</span>
+    </div>
+    <div id="raid-banner" class="raid-banner hidden">
+      <div class="raid-info">
+        <strong id="raid-banner-title">🚨 돌발 레이드: 폭주한 코스모트론 (남은시간 05:00)</strong>
+        <div class="raid-hp-track"><div id="raid-banner-fill" class="raid-hp-fill" style="width:100%;"></div></div>
+        <span id="raid-banner-hp" class="raid-hp-text">HP 2500 / 2500 (100%)</span>
+      </div>
+      <button class="btn accent sm" onclick="App.joinRaidBattle()">⚔️ 레이드 참전!</button>
+    </div>
+
+    <!-- 2D TOP-DOWN WORLD CANVAS -->
+    <main class="world-wrap">
+      <canvas id="world-canvas" width="1024" height="620"></canvas>
+
+      <!-- INTERACT PROMPT -->
+      <div id="interact-hint" class="interact-hint hidden">
+        <kbd>Space</kbd> / 클릭: <span id="interact-label">대화하기</span>
+      </div>
+
+      <!-- DIALOG BOX (POKEMON CLASSIC DOUBLE-BORDER + HIGH-RES ILLUSTRATION STAGE) -->
+      <div id="dialog-box" class="dialog-overlay hidden">
+        <div class="dialog-portrait-stage" id="dialog-portrait-stage">
+          <img id="dialog-portrait-img" class="dialog-portrait-img hidden" alt="portrait" />
+          <div id="dialog-portrait-avatar" class="dialog-portrait-avatar hidden"></div>
+        </div>
+        <div class="dialog-box-inner">
+          <div class="dialog-speaker" id="dialog-speaker">큐 박사</div>
+          <div class="dialog-text" id="dialog-text"></div>
+          <div class="dialog-actions" id="dialog-actions">
+            <button class="btn primary sm" id="btn-dialog-next">다음 ▼</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE / TABLET TOUCH CONTROLS (GALAXY TAB S6 FE OPTIMIZED!) -->
+      <div class="touch-pad" id="touch-pad">
+        <div class="dpad">
+          <button data-dir="up" class="dpad-btn up">▲</button>
+          <button data-dir="left" class="dpad-btn left">◀</button>
+          <button data-dir="right" class="dpad-btn right">▶</button>
+          <button data-dir="down" class="dpad-btn down">▼</button>
+        </div>
+        <div class="touch-actions">
+          <button id="touch-fish" class="touch-act" title="호숫가 낚시">🎣 낚시</button>
+          <button id="touch-net" class="touch-act" title="잠자리채 채집">🦋 채집</button>
+          <button id="touch-bike" class="touch-act" title="자전거">🚲</button>
+          <button id="touch-interact" class="touch-act primary">대화/조사</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        이동: <kbd>WASD</kbd>/<kbd>방향키</kbd> · 조사: <kbd>Space</kbd>/<kbd>E</kbd> · 자전거: <kbd>B</kbd> · 낚시: <kbd>F</kbd> · 잠자리채: <kbd>G</kbd> · 전체지도: <kbd>M</kbd>
+      </div>
+    </main>
+  </div>
+
+  <!-- BATTLE MODAL -->
+  <div id="battle-modal" class="modal hidden">
+    <div class="battle-container">
+      <div class="battle-header">
+        <span id="battle-title" class="battle-tag">야생 몬스터 조우!</span>
+        <span id="battle-advantage" class="adv-badge"></span>
+        <button id="btn-battle-run" class="btn sm ghost">도망가기</button>
+      </div>
+
+      <div class="battle-stage">
+        <!-- ENEMY SIDE -->
+        <div class="combatant enemy-side">
+          <div class="stat-card">
+            <div class="stat-top">
+              <strong id="enemy-name">솔비어</strong>
+              <span id="enemy-lv" class="lv-pill">Lv.2</span>
+              <span id="enemy-attr" class="attr-pill">화학</span>
+            </div>
+            <div class="concept-mini" id="enemy-concept">용해 & 용액</div>
+            <div class="hp-bar"><div id="enemy-hp-fill" class="hp-fill"></div></div>
+            <div class="hp-text"><span id="enemy-hp-text">60 / 60</span></div>
+          </div>
+          <div class="sprite-stage player-battle-stage">
+            <div class="ground-shadow"></div>
+            <img id="enemy-sprite" class="battle-sprite enemy-anim" alt="enemy" />
+            <img id="battle-enemy-trainer" class="battle-hero-mini hidden" alt="rival" />
+            <img id="catch-ball-anim" src="assets/sprites/item_ball_basic.png" class="catch-ball-img hidden" alt="ball" />
+          </div>
+        </div>
+
+        <!-- PLAYER SIDE -->
+        <div class="combatant player-side">
+          <div class="sprite-stage player-battle-stage">
+            <div class="ground-shadow"></div>
+            <img id="battle-hero-sprite" class="battle-hero-mini" alt="trainer" />
+            <img id="player-sprite" class="battle-sprite player-anim" alt="player" />
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <strong id="player-mon-name">버블릿</strong>
+              <span id="player-mon-lv" class="lv-pill">Lv.3</span>
+              <span id="player-mon-attr" class="attr-pill">화학</span>
+            </div>
+            <div class="concept-mini" id="player-mon-concept">물질의 상태 & 기화</div>
+            <div class="hp-bar"><div id="player-hp-fill" class="hp-fill"></div></div>
+            <div class="hp-text">
+              <span id="player-hp-text">65 / 65</span>
+              <span class="exp-mini">EXP <b id="player-exp-text">0/30</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BATTLE LOG & ACTION / QUIZ AREA -->
+      <div class="battle-panel">
+        <div id="battle-log" class="battle-log">야생 몬스터가 나타났다! 문제를 풀어 공격하거나 사이언스볼로 포획하자.</div>
+
+        <!-- ACTION MENU -->
+        <div id="battle-actions" class="battle-actions">
+          <button class="skill-btn easy" data-action="easy">
+            <span class="sk-name">⚡ 기본기</span>
+            <span class="sk-meta">난이도 하 (O/X · 기초) · 안정 데미지</span>
+          </button>
+          <button class="skill-btn medium" data-action="medium">
+            <span class="sk-name">🔥 속성기</span>
+            <span class="sk-meta">난이도 중 (4지선다) · 상성 1.5배 발동!</span>
+          </button>
+          <button class="skill-btn hard" data-action="hard">
+            <span class="sk-name">💥 필살기</span>
+            <span class="sk-meta">난이도 상 (자료·계산) · 강력한 일격!</span>
+          </button>
+          <button class="skill-btn catch" data-action="catch" id="btn-action-catch">
+            <span class="sk-name">⚪ 사이언스볼</span>
+            <span class="sk-meta" id="catch-meta">HP를 깎을수록 포획 확률 UP!</span>
+          </button>
+        </div>
+
+        <!-- QUIZ PANEL (shown when player selects an action) -->
+        <div id="battle-quiz" class="battle-quiz hidden">
+          <div class="quiz-meta-row">
+            <span id="quiz-badge" class="quiz-badge">난이도 중</span>
+            <span id="quiz-subunit" class="quiz-sub">1-1. 물질의 특성</span>
+            <span id="quiz-tries" class="quiz-tries"></span>
+          </div>
+          <div id="quiz-prompt" class="quiz-prompt"></div>
+          <div id="quiz-choices" class="quiz-choices"></div>
+        </div>
+
+        <!-- EXPLANATION FEEDBACK BAR -->
+        <div id="battle-feedback" class="battle-feedback hidden">
+          <div id="feedback-badge" class="fb-badge">해설</div>
+          <div id="feedback-text" class="fb-text"></div>
+          <button id="btn-feedback-ok" class="btn primary sm">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIRTUAL LAB MODAL (UNIT 1: FAKE GOLD COIN DENSITY LAB) -->
+  <div id="lab-modal" class="modal hidden">
+    <div class="lab-container">
+      <div class="lab-header">
+        <div>
+          <span class="lab-tag">Ⅰ단원 현장 연구소 · 가상실험</span>
+          <h2>연금 시장 가짜 금화 판별 — 밀도 측정 탐구</h2>
+        </div>
+        <button id="btn-lab-close" class="btn sm ghost">나가기 ✕</button>
+      </div>
+
+      <!-- 6-STEP PROGRESS BAR -->
+      <div class="lab-stepper" id="lab-stepper">
+        <div class="step active" data-step="1">1. 질문</div>
+        <div class="step" data-step="2">2. 가설</div>
+        <div class="step" data-step="3">3. 변인 설계</div>
+        <div class="step" data-step="4">4. 측정 · 기록</div>
+        <div class="step" data-step="5">5. 그래프 분석</div>
+        <div class="step" data-step="6">6. 결론 · 판정</div>
+      </div>
+
+      <div class="lab-body">
+        <!-- STEP 1 -->
+        <section class="lab-step active" id="lab-step-1">
+          <div class="lab-story-card">
+            <div class="npc-pill">🪙 연금 시장 상인</div>
+            <p>
+              "큰일 났어요! 무물단 간부 <strong>'대충'</strong>이 겉보기가 똑같은 가짜 금화를 시장에 잔뜩 섞어 놓았어요!<br>
+              금화 <strong>A, B, C, D</strong> 중 단 하나만 <strong>진짜 순금(밀도 약 19.3 g/cm³)</strong>이고, 나머지는 알루미늄(2.7), 황동(8.5), 구리(8.9)에 금칠만 한 가짜예요.<br>
+              과학적 실험으로 진짜 순금을 찾아 증거를 보여 주세요!"
+            </p>
+            <div class="info-strip">
+              참고 밀도(g/cm³): <b>알루미늄 2.7</b> · <b>황동 8.5</b> · <b>구리 8.9</b> · <b>은 10.5</b> · <b>순금 19.3</b>
+            </div>
+          </div>
+          <div class="lab-nav">
+            <button class="btn primary" onclick="VirtualLab.goStep(2)">탐구 시작 — 가설 세우기 ▶</button>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="lab-step" id="lab-step-2">
+          <h3>2단계. 가설 설정</h3>
+          <p class="lab-desc">가짜 금화와 진짜 순금을 구별하기 위해 가장 타당한 가설을 선택하세요.</p>
+          <div class="lab-options" id="lab-hyp-options">
+            <label class="lab-radio"><input type="radio" name="lab-hyp" value="correct" /> <span><b>가설 ①:</b> 같은 물질이라면 금화의 개수(크기)가 달라져도 단위 부피당 질량(밀도)이 일정하므로, 밀도가 약 19.3 g/cm³인 금화가 순금일 것이다.</span></label>
+            <label class="lab-radio"><input type="radio" name="lab-hyp" value="wrong1" /> <span><b>가설 ②:</b> 금화의 질량이 무거울수록 무조건 순금이므로, 금화를 많이 올려 질량만 재면 순금을 알 수 있을 것이다.</span></label>
+            <label class="lab-radio"><input type="radio" name="lab-hyp" value="wrong2" /> <span><b>가설 ③:</b> 물에 넣었을 때 가라앉는 금화는 모두 순금이고, 물에 뜨는 금화만 가짜일 것이다.</span></label>
+          </div>
+          <div class="lab-nav">
+            <button class="btn secondary" onclick="VirtualLab.goStep(1)">◀ 이전</button>
+            <button class="btn primary" onclick="VirtualLab.submitHypothesis()">변인 설계로 ▶</button>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="lab-step" id="lab-step-3">
+          <h3>3단계. 변인 설계</h3>
+          <p class="lab-desc">공정한 실험을 위해 조작 변인·통제 변인·측정값을 올바르게 설계하세요.</p>
+          <div class="var-grid">
+            <div class="var-card">
+              <label>조작 변인 (다르게 할 조건)</label>
+              <select id="var-manip">
+                <option value="">선택하세요</option>
+                <option value="sample">금화의 종류(A~D)와 개수(1~3개)</option>
+                <option value="water_temp">눈금실린더 물의 온도</option>
+                <option value="scale_err">전자저울의 영점 오차</option>
+              </select>
+            </div>
+            <div class="var-card">
+              <label>통제 변인 (일정하게 유지할 조건)</label>
+              <select id="var-control">
+                <option value="">선택하세요</option>
+                <option value="zero_same">전자저울 영점(0.00 g) 유지 & 같은 물/온도 사용</option>
+                <option value="daechung">대충 간부의 조언: 귀찮으니 영점은 대충 맞춰도 됨</option>
+              </select>
+            </div>
+            <div class="var-card">
+              <label>종속 변인 (측정할 값)</label>
+              <select id="var-measure">
+                <option value="">선택하세요</option>
+                <option value="mass_vol">금화의 질량(g)과 늘어난 물의 부피(cm³)</option>
+                <option value="color">금화 표면의 노란색 밝기</option>
+              </select>
+            </div>
+          </div>
+          <div id="var-feedback" class="inline-warn hidden"></div>
+          <div class="lab-nav">
+            <button class="btn secondary" onclick="VirtualLab.goStep(2)">◀ 이전</button>
+            <button class="btn primary" onclick="VirtualLab.submitVariables()">가상 실험실 입장 ▶</button>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="lab-step" id="lab-step-4">
+          <div class="lab-bench-layout">
+            <div class="lab-controls-col">
+              <h3>4단계. 전자저울 & 눈금실린더 측정</h3>
+              <p class="lab-desc">
+                <b>S등급 팁:</b> ① 저울 <b>영점 맞추기</b> → ② 시료 <b>3종 이상</b> 비교 → ③ 진짜 순금 후보를 <b>개수(1·2·3개)를 바꿔 3회 이상 반복 측정</b>해 밀도가 일정한지 증명하세요!
+              </p>
+
+              <div class="coin-selector">
+                <label>시료 선택:</label>
+                <div class="btn-group" id="coin-btns">
+                  <button class="coin-btn active" data-coin="A">🪙 금화 A</button>
+                  <button class="coin-btn" data-coin="B">🪙 금화 B</button>
+                  <button class="coin-btn" data-coin="C">🪙 금화 C</button>
+                  <button class="coin-btn" data-coin="D">🪙 금화 D</button>
+                </div>
+              </div>
+
+              <div class="coin-selector">
+                <label>금화 개수 (크기 변화):</label>
+                <div class="btn-group" id="qty-btns">
+                  <button class="qty-btn active" data-qty="1">1개</button>
+                  <button class="qty-btn" data-qty="2">2개</button>
+                  <button class="qty-btn" data-qty="3">3개</button>
+                </div>
+              </div>
+
+              <div class="instruments-row">
+                <!-- ELECTRONIC SCALE -->
+                <div class="instrument-card">
+                  <div class="inst-title">⚖️ 전자저울</div>
+                  <div class="scale-screen" id="scale-display">0.42 g</div>
+                  <div class="scale-status" id="scale-zero-status">⚠️ 영점이 어긋나 있습니다!</div>
+                  <div class="inst-btns">
+                    <button class="btn sm secondary" id="btn-tare">영점 맞추기(0.00)</button>
+                    <button class="btn sm primary" id="btn-weigh">질량 측정</button>
+                  </div>
+                </div>
+
+                <!-- GRADUATED CYLINDER -->
+                <div class="instrument-card">
+                  <div class="inst-title">🧪 눈금실린더 (처음 물 50.0 mL)</div>
+                  <div class="cylinder-visual">
+                    <div class="cylinder-tube">
+                      <div class="water-level" id="water-level" style="height: 50%"></div>
+                      <div class="coin-drop" id="coin-drop"></div>
+                    </div>
+                    <div class="cylinder-readout">
+                      <div>처음: <b>50.0 mL</b></div>
+                      <div>나중: <b id="cyl-after">50.0 mL</b></div>
+                      <div class="delta-v">부피(ΔV): <b id="cyl-delta">0.00 cm³</b></div>
+                    </div>
+                  </div>
+                  <button class="btn sm primary" id="btn-volume">물에 넣어 부피 측정</button>
+                </div>
+              </div>
+
+              <div class="record-bar">
+                <span id="current-measure-summary">질량과 부피를 모두 측정한 뒤 기록하세요.</span>
+                <button class="btn accent" id="btn-record-row" disabled>📋 측정값 표에 기록</button>
+              </div>
+            </div>
+
+            <div class="lab-table-col">
+              <h4>측정 기록표 (<span id="record-count">0</span>회 기록)</h4>
+              <div class="table-scroll">
+                <table class="lab-table">
+                  <thead>
+                    <tr><th>시료</th><th>개수</th><th>질량(g)</th><th>부피(cm³)</th><th>밀도(g/cm³)</th></tr>
+                  </thead>
+                  <tbody id="lab-tbody">
+                    <tr class="empty-row"><td colspan="5">아직 기록된 데이터가 없습니다.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="lab-nav">
+                <button class="btn secondary sm" onclick="VirtualLab.goStep(3)">◀ 변인 설계</button>
+                <button class="btn primary" onclick="VirtualLab.goStep(5)">그래프 분석으로 ▶</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="lab-step" id="lab-step-5">
+          <h3>5단계. 자동 그래프 분석 (부피–질량 관계)</h3>
+          <p class="lab-desc">가로축은 부피(cm³), 세로축은 질량(g)입니다. <strong>원점에서 점까지의 기울기(= 질량/부피)가 곧 밀도</strong>입니다! 기울기가 가장 가파르고 약 19.3에 가까운 시료를 찾으세요.</p>
+          <div class="graph-wrap">
+            <canvas id="lab-graph" width="640" height="320"></canvas>
+            <div class="graph-legend" id="lab-graph-summary"></div>
+          </div>
+          <div class="lab-nav">
+            <button class="btn secondary" onclick="VirtualLab.goStep(4)">◀ 더 측정하기</button>
+            <button class="btn primary" onclick="VirtualLab.goStep(6)">결론 내리기 ▶</button>
+          </div>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="lab-step" id="lab-step-6">
+          <h3>6단계. 결론 도출 & 유의미성 판정</h3>
+          <div class="conclusion-form" id="conclusion-form">
+            <div class="var-card">
+              <label>1. 실험 결과, 진짜 순금(밀도 약 19.3 g/cm³)인 금화는?</label>
+              <div class="btn-group" id="concl-coin-btns">
+                <button class="coin-btn" data-ans="A">금화 A</button>
+                <button class="coin-btn" data-ans="B">금화 B</button>
+                <button class="coin-btn" data-ans="C">금화 C</button>
+                <button class="coin-btn" data-ans="D">금화 D</button>
+              </div>
+            </div>
+            <div class="var-card">
+              <label>2. 그래프를 바탕으로 한 과학적 근거는?</label>
+              <select id="concl-reason">
+                <option value="">근거를 선택하세요</option>
+                <option value="slope">부피-질량 그래프의 기울기(밀도)가 개수에 관계없이 약 19.3 g/cm³로 일정하기 때문이다.</option>
+                <option value="heavy">금화를 3개 올렸을 때 질량이 가장 무거웠기 때문이다.</option>
+                <option value="big">눈금실린더의 물이 가장 많이 올라갔기 때문이다.</option>
+              </select>
+            </div>
+            <div class="lab-nav">
+              <button class="btn secondary" onclick="VirtualLab.goStep(5)">◀ 그래프 다시 보기</button>
+              <button class="btn primary lg" id="btn-grade-lab">🔬 실험 보고서 제출 및 판정</button>
+            </div>
+          </div>
+
+          <div id="lab-grade-result" class="lab-grade-result hidden"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC OVERLAY MODAL (POKEDEX, PARTY, SHOP, WRONG NOTES, RESEARCH LOG, QUICK TRAVEL) -->
+  <div id="info-modal" class="modal hidden">
+    <div class="info-modal-card">
+      <div class="info-modal-header">
+        <h2 id="info-modal-title">도감</h2>
+        <button id="btn-info-close" class="btn sm ghost">닫기 ✕</button>
+      </div>
+      <div id="info-modal-body" class="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- EVOLUTION CELEBRATION MODAL -->
+  <div id="evo-modal" class="modal hidden">
+    <div class="evo-card">
+      <div class="evo-badge">✨ 과학 원리 각성 — 진화! ✨</div>
+      <div class="evo-stage">
+        <img id="evo-img-old" class="evo-img" alt="old" />
+        <div class="evo-arrow">➜</div>
+        <img id="evo-img-new" class="evo-img glow" alt="new" />
+      </div>
+      <h2 id="evo-title">버블릿이(가) 리액톤(으)로 진화했다!</h2>
+      <p id="evo-concept">새로운 과학 개념 해금: 화학 반응 & 발열</p>
+      <button id="btn-evo-ok" class="btn primary lg">멋져요!</button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CHUNCHEON WORLD MAP MODAL (TOGGLE WITH M!) -->
+  <div id="worldmap-modal" class="modal hidden">
+    <div class="info-modal-card" style="width:min(960px,100%);">
+      <div class="info-modal-header" style="background:linear-gradient(90deg,#0f172a,#1e3a8a);">
+        <h2>🗺️ 물음표 춘천 전체지도 (단축키 M으로 켜고 끄기)</h2>
+        <button id="btn-worldmap-close" class="btn sm ghost" onclick="App.toggleWorldMap(false)">닫기 ✕ (M)</button>
+      </div>
+      <div id="worldmap-body" class="info-modal-body" style="padding:14px;background:#f0fdf4;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/game_data.js"></script>
+  <script src="js/firebase_config.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/bgm.js"></script>
+  <script src="js/pixelart.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/labs_all.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

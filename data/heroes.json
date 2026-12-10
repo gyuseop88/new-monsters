@@ -1,0 +1,46 @@
+[
+  {
+    "id": "minwoo",
+    "name": "민우",
+    "enName": "MIN-WOO",
+    "attribute": "physics",
+    "attrLabel": "물리학 & 기계",
+    "starterId": "001",
+    "color": "#e74c3c",
+    "sprite": "assets/sprites/hero_minwoo.png",
+    "desc": "탐사 스캐너를 들고 번개와 빛의 원리를 쫓는 열정적인 연구원"
+  },
+  {
+    "id": "sihoo",
+    "name": "시후",
+    "enName": "SI-HOO",
+    "attribute": "chemistry",
+    "attrLabel": "화학 & 에너지",
+    "starterId": "051",
+    "color": "#1abc9c",
+    "sprite": "assets/sprites/hero_sihoo.png",
+    "desc": "성분 분석 캡슐과 스마트 밴드로 물질의 비밀을 밝히는 냉철한 연구원"
+  },
+  {
+    "id": "hana",
+    "name": "하나",
+    "enName": "HANA",
+    "attribute": "biology",
+    "attrLabel": "생명과학 & 생태",
+    "starterId": "101",
+    "color": "#2ecc71",
+    "sprite": "assets/sprites/hero_hana.png",
+    "desc": "생태 돋보기로 생명과 에너지의 순환을 관찰하는 다정한 연구원"
+  },
+  {
+    "id": "seoah",
+    "name": "서아",
+    "enName": "SEO-AH",
+    "attribute": "earth",
+    "attrLabel": "지구과학 & 천문",
+    "starterId": "151",
+    "color": "#5b8def",
+    "sprite": "assets/sprites/hero_seoah.png",
+    "desc": "지질·천문 탐사기로 암석과 별빛의 이야기를 읽는 호기심 많은 연구원"
+  }
+]

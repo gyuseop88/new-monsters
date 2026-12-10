@@ -1,0 +1,511 @@
+[
+  {
+    "id": "u4_q411_1",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "물질을 이루는 기본 성분이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2), (3) 지금까지 발견된 원소는 118 가지이다."
+  },
+  {
+    "id": "u4_q411_2",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원소의 종류는 셀 수 없이 많다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2), (3) 지금까지 발견된 원소는 118 가지이다."
+  },
+  {
+    "id": "u4_q411_3",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "지금까지 알려진 원소는 118 가지이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2), (3) 지금까지 발견된 원소는 118 가지이다."
+  },
+  {
+    "id": "u4_q411_4",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "인공적인 방법으로 만들어진 원소도 있다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2), (3) 지금까지 발견된 원소는 118 가지이다."
+  },
+  {
+    "id": "u4_q418_1",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원자핵과 전자로 구성된다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2) 원자는 종류에 따라 전자의 개수가 다르다. (5) 원자의 중심에는 원자핵이 있고, 전자는 원자핵의 주위에서 움직이고 있다."
+  },
+  {
+    "id": "u4_q418_2",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원자는 종류에 관계없이 전자의 개수가 같다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2) 원자는 종류에 따라 전자의 개수가 다르다. (5) 원자의 중심에는 원자핵이 있고, 전자는 원자핵의 주위에서 움직이고 있다."
+  },
+  {
+    "id": "u4_q418_3",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원자는 전기적으로 중성이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2) 원자는 종류에 따라 전자의 개수가 다르다. (5) 원자의 중심에는 원자핵이 있고, 전자는 원자핵의 주위에서 움직이고 있다."
+  },
+  {
+    "id": "u4_q418_4",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원자는 크기가 매우 작아 눈으로 직접 볼 수 없다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2) 원자는 종류에 따라 전자의 개수가 다르다. (5) 원자의 중심에는 원자핵이 있고, 전자는 원자핵의 주위에서 움직이고 있다."
+  },
+  {
+    "id": "u4_q418_5",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "원자는 중심에 전자가 있고 전자 주위에서 원자핵이 움직이고 있다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2) 원자는 종류에 따라 전자의 개수가 다르다. (5) 원자의 중심에는 원자핵이 있고, 전자는 원자핵의 주위에서 움직이고 있다."
+  },
+  {
+    "id": "u4_q421",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "easy",
+    "type": "choice",
+    "prompt": "원소 이름과 원소 기호를 옳게 짝 지은 것은?",
+    "choices": [
+      "마그네슘 – mg",
+      "황 – Si",
+      "규소 – S",
+      "네온 – Ne"
+    ],
+    "answer": 3,
+    "explanation": "① 베릴륨 – Be, ② 마그네슘 – Mg, ③ 황 – S, ④ 규소 – Si"
+  },
+  {
+    "id": "u4_q426",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원소에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "다른 물질로 분해되지 않는다.",
+      "물은 원소가 아니다.",
+      "지금까지 118 가지의 원소가 발견되었다.",
+      "물을 이루는 원소는 산소와 탄소이다."
+    ],
+    "answer": 3,
+    "explanation": "⑤ 물을 이루는 원소는 산소와 수소이다."
+  },
+  {
+    "id": "u4_q428",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원소의 예로만 옳게 짝 지어진 것은?",
+    "choices": [
+      "탄소, 소금",
+      "에탄올, 황",
+      "수소, 나트륨",
+      "암모니아, 산소"
+    ],
+    "answer": 2,
+    "explanation": "탄소, 황, 수소, 나트륨, 산소는 원소이고, 나머지는 두 가지 이상의 원소로 이루어진 물질이다."
+  },
+  {
+    "id": "u4_q443",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원자 모형에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "원자 모형은 원자의 실제 모습이다.",
+      "원자 모형에서 원자핵은 중심에 표시한다.",
+      "원자 모형에서 전자는 원자핵 주위에 배치한다.",
+      "원자 모형을 이용하면 원자의 구조를 이해하기 쉽고 편리하다."
+    ],
+    "answer": 0,
+    "explanation": "① 원자는 매우 작아서 눈으로 직접 볼 수 없기 때문에 모형을 사용해 나타낸다. 그러나 원자 모형은 원자의 실제 모습과 같지 않다."
+  },
+  {
+    "id": "u4_q444",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원자가 전기적으로 중성인 까닭으로 옳은 것은?",
+    "choices": [
+      "전자가 (-)전하를 띠기 때문",
+      "원자핵과 전자의 질량이 같기 때문",
+      "원자핵과 전자가 강하게 결합하고 있기 때문",
+      "원자핵의 (+)전하량과 전자의 총 (-)전하량이 같기 때문"
+    ],
+    "answer": 3,
+    "explanation": "⑤ 원자는 원자핵의 (+)전하량과 전자의 총 (-)전하량이 같으므로 전기적으로 중성이다."
+  },
+  {
+    "id": "u4_q484",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "이온에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "원자가 전자를 잃으면 양이온이 된다.",
+      "원자가 전자를 얻으면 (-)전하를 띤다.",
+      "원자가 전자를 잃으면 (+) 전하를 띤다.",
+      "이온은 원자핵이 띠는 (+)전하의 총량과 전자가 띠는 (-)전하의 총량이 같다."
+    ],
+    "answer": 3,
+    "explanation": "⑤ 원자는 원자핵의 (+)전하량과 전하의 (-)전하량이 같아서 전기적으로 중성이지만, 이온은 원자가 전자를 잃거나 얻어서 형성되기 때문에 (+)전하를 띠거나 (-)전하를 띤다."
+  },
+  {
+    "id": "u4_q485",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "입자로 이루어진 물질의 예와 이용을 짝 지은 것으로 옳지 않은 것은?",
+    "choices": [
+      "헬륨 ‑ 비행선의 기체",
+      "네온 ‑ 용접 시 보호 기체",
+      "메테인 ‑ 액화 천연가스의 주성분",
+      "탄산 칼슘 ‑ 조개껍데기의 주성분"
+    ],
+    "answer": 1,
+    "explanation": "② 네온은 네온사인이나 고전압 표시등에 이용되고, 용접 시 다른 물질이 금속과 반응하는 것을 막는 보호 기체로 이용되는 물질은 아르곤이다."
+  },
+  {
+    "id": "u4_q491",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원자가 전자를 3개 잃어서 형성된 이온은?",
+    "choices": [
+      "Li+",
+      "Ca2+",
+      "Al3+",
+      "O2-"
+    ],
+    "answer": 2,
+    "explanation": "③ Al은 전자 3 개를 잃어 Al3+이 된다."
+  },
+  {
+    "id": "u4_q493",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "이온식과 이온의 이름을 옳게 짝 지은 것은?",
+    "choices": [
+      "Cl- - 염소 이온",
+      "NO3- - 황산 이온",
+      "Ca2+ - 칼륨 이온",
+      "NH4+ - 암모늄 이온"
+    ],
+    "answer": 3,
+    "explanation": "정답은 'NH4+ - 암모늄 이온'입니다."
+  },
+  {
+    "id": "u4_q501",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "분자를 이루는 원자의 총 개수가 가장 많은 것은?",
+    "choices": [
+      "3O3",
+      "CH4",
+      "CO2",
+      "2H2O"
+    ],
+    "answer": 0,
+    "explanation": "① 3O3에서 분자 앞의 ‘3’은 분자의 개수를 의미하고, 원소 기호의 아래 첨자 ‘3’은 원자의 개수를 의미하므로 원자 O의 총 개수는 3×3=9(개) 이다. ② CH4는 C 원자가 1 개, H 원자가 4 개이므로 총 5 개의 원자로 이루어져 있다. ③ CO2는 C 원자가 1"
+  },
+  {
+    "id": "u4_q504",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "염화 나트륨은 고체 상태에서 전기가 통하지 않지만, 수용액 상태에서는 전기가 통한다. 그 이유로 옳은 것은?",
+    "choices": [
+      "고체 상태에서는 이온이 존재하지 않기 때문이다.",
+      "수용액 상태에서는 이온이 강하게 결합하고 있기 때문이다.",
+      "고체 상태와 수용액 상태에서 모두 이온으로 나누어지지 않기 때문이다.",
+      "고체 상태에서는 이온이 움직일 수 없지만, 수용액 상태에서는 이온이 자유롭게 움직일 수 있기 때문이다."
+    ],
+    "answer": 3,
+    "explanation": "염화 나트륨은 고체 상태에서는 이온이 강하게 결합하고 있어 이온의 이동이 자유롭지 못하므로 전기가 통하지 않는다. 그러나 물에 녹아 나트륨 이온(Na+)과 염화 이온(Cl-)으로 나누어져 나트륨 이온(Na+)은 (-)극 쪽으로, 염화 이온(Cl-)은 (+)극 쪽으로 이동하므로 "
+  },
+  {
+    "id": "u4_sup_1",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "물을 전기 분해했을 때 (-)극과 (+)극에서 발생하는 기체를 순서대로 짝지으면?",
+    "choices": [
+      "(-)극: 수소, (+)극: 산소",
+      "(-)극: 산소, (+)극: 수소",
+      "(-)극: 질소, (+)극: 산소",
+      "(-)극: 이산화 탄소, (+)극: 수소"
+    ],
+    "answer": 0,
+    "explanation": "물(H₂O)을 분해하면 (-)극에서 수소 기체, (+)극에서 산소 기체가 발생합니다."
+  },
+  {
+    "id": "u4_sup_2",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원소 이름과 원소 기호가 옳게 짝지어지지 않은 것은?",
+    "choices": [
+      "나트륨 - N",
+      "칼륨 - K",
+      "염소 - Cl",
+      "구리 - Cu"
+    ],
+    "answer": 0,
+    "explanation": "나트륨은 Na, 질소가 N입니다."
+  },
+  {
+    "id": "u4_sup_3",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "주기율표에서 같은 세로줄(족)에 속하는 원소들의 공통된 특징은?",
+    "choices": [
+      "화학적 성질이 서로 비슷하다",
+      "원자 번호가 연속적이다",
+      "모두 기체 상태이다",
+      "질량이 모두 같다"
+    ],
+    "answer": 0,
+    "explanation": "주기율표의 같은 족 원소들은 비슷한 화학적 성질을 나타냅니다."
+  },
+  {
+    "id": "u4_sup_4",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "원자의 구조에서 (+)전하를 띠며 원자 중심에 있는 것은?",
+    "choices": [
+      "원자핵",
+      "전자",
+      "음이온",
+      "분자"
+    ],
+    "answer": 0,
+    "explanation": "원자는 중심의 (+)전하 원자핵과 주위를 도는 (-)전하 전자로 이루어져 있습니다."
+  },
+  {
+    "id": "u4_sup_5",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "중성 원자가 전자 2개를 잃었을 때 형성되는 이온의 종류와 표현은?",
+    "choices": [
+      "양이온 (예: Mg²⁺, Cu²⁺)",
+      "음이온 (예: O²⁻)",
+      "중성 분자",
+      "1가 양이온 (예: Na⁺)"
+    ],
+    "answer": 0,
+    "explanation": "(-)전하인 전자를 2개 잃으면 (+)전하가 2개 많아져 2가 양이온이 됩니다."
+  },
+  {
+    "id": "u4_sup_6",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "황산 구리(Ⅱ) 수용액에 전류를 흘려줄 때 파란색을 띠는 구리 이온(Cu²⁺)이 이동하는 극은?",
+    "choices": [
+      "(-)극 쪽으로 이동한다",
+      "(+)극 쪽으로 이동한다",
+      "이동하지 않는다",
+      "양쪽 극으로 동시에 이동한다"
+    ],
+    "answer": 0,
+    "explanation": "파란색의 구리 이온(Cu²⁺)은 양이온이므로 전기력에 의해 (-)극으로 이동합니다."
+  },
+  {
+    "id": "u4_sup_7",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "화학식 3CO₂가 나타내는 의미로 옳은 것은?",
+    "choices": [
+      "이산화 탄소 분자 3개 (탄소 원자 3개, 산소 원자 6개)",
+      "탄소 원자 3개와 산소 원자 2개",
+      "이산화 탄소 분자 2개",
+      "탄소 원자 1개와 산소 원자 6개"
+    ],
+    "answer": 0,
+    "explanation": "앞의 계수 3은 분자 수이므로 C 원자 3개, O 원자 3×2=6개입니다."
+  },
+  {
+    "id": "u4_sup_8",
+    "unit": 4,
+    "subunit": "4-1. 원소와 화합물",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "원소(한 종류의 원자로만 이루어진 물질)만으로 짝지어진 것은?",
+    "choices": [
+      "산소(O₂), 구리(Cu), 수소(H₂)",
+      "물(H₂O), 산소(O₂), 암모니아(NH₃)",
+      "이산화 탄소(CO₂), 염화 나트륨(NaCl)",
+      "메테인(CH₄), 수소(H₂), 물(H₂O)"
+    ],
+    "answer": 0,
+    "explanation": "O₂, Cu, H₂는 한 가지 원소로만 이루어져 있고, H₂O·CO₂·NH₃ 등은 화합물입니다."
+  },
+  {
+    "id": "u4_sup_9",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "과망가니즈산 칼륨 수용액(보라색)에 전류를 흘릴 때 보라색을 띠며 (+)극으로 이동하는 이온은?",
+    "choices": [
+      "과망가니즈산 이온(MnO₄⁻)",
+      "칼륨 이온(K⁺)",
+      "구리 이온(Cu²⁺)",
+      "나트륨 이온(Na⁺)"
+    ],
+    "answer": 0,
+    "explanation": "보라색은 음이온인 MnO₄⁻가 띠며, 음이온은 (+)극으로 이동합니다."
+  },
+  {
+    "id": "u4_sup_10",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "원자핵의 전하량이 +11인 원자가 전자 1개를 잃고 이온이 되었을 때, 이 이온이 가진 전자의 총 개수는?",
+    "choices": [
+      "10개",
+      "11개",
+      "12개",
+      "1개"
+    ],
+    "answer": 0,
+    "explanation": "중성 원자는 전자가 11개였으므로 1개를 잃으면 전자 10개가 남고 Na⁺가 됩니다."
+  },
+  {
+    "id": "u4_sup_11",
+    "unit": 4,
+    "subunit": "4-2. 물질의 구성 입자",
+    "attribute": "chemistry",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "독립된 분자로 존재하지 않고 양이온과 음이온이 규칙적으로 결합해 이루어진 물질은?",
+    "choices": [
+      "염화 나트륨(NaCl)",
+      "물(H₂O)",
+      "이산화 탄소(CO₂)",
+      "암모니아(NH₃)"
+    ],
+    "answer": 0,
+    "explanation": "염화 나트륨(소금)은 Na⁺과 Cl⁻ 이온이 결합한 이온 결합 물질입니다."
+  }
+]

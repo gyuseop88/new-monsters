@@ -1,0 +1,113 @@
+{
+  "rules": {
+    "config": {
+      ".read": false,
+      ".write": false
+    },
+    "teachers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val() === root.child('config/teacherKey').val()"
+      }
+    },
+    "sessions": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "pins": {
+      "$class": {
+        "$no": {
+          ".read": false,
+          ".write": "auth != null && (!data.exists() || (auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val()))",
+          ".validate": "newData.isString() && newData.val().length === 64"
+        }
+      }
+    },
+    "pinStatus": {
+      ".read": "auth != null",
+      "$class": {
+        ".read": "auth != null",
+        "$no": {
+          ".write": "auth != null",
+          ".validate": "newData.val() === 'set' || (newData.val() === 'reset' && (auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val()))"
+        }
+      }
+    },
+    "saves": {
+      ".read": "(auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())",
+      "$class": {
+        ".read": "(auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())",
+        "$no": {
+          ".read": "(auth != null && root.child('pins').child($class).child($no).exists() && root.child('sessions').child(auth.uid).child($class).child($no).val() === root.child('pins').child($class).child($no).val()) || (auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())",
+          ".write": "(auth != null && root.child('pins').child($class).child($no).exists() && root.child('sessions').child(auth.uid).child($class).child($no).val() === root.child('pins').child($class).child($no).val()) || (auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())",
+          ".validate": "newData.hasChildren(['studentNo', 'state'])"
+        }
+      }
+    },
+    "rooms": {
+      "$class": {
+        ".read": "auth != null",
+        "settings": {
+          ".write": "(auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())"
+        },
+        "weather": {
+          ".write": "(auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())"
+        },
+        "raid": {
+          ".write": "(auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())",
+          "hp": {
+            ".write": "auth != null"
+          },
+          "active": {
+            ".write": "auth != null",
+            ".validate": "newData.val() === false || (auth != null && root.child('config/teacherKey').exists() && root.child('teachers').child(auth.uid).val() === root.child('config/teacherKey').val())"
+          },
+          "clearedAt": {
+            ".write": "auth != null"
+          },
+          "contributors": {
+            "$uid": {
+              ".write": "auth != null"
+            }
+          }
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null"
+          }
+        },
+        "ticker": {
+          "$id": {
+            ".write": "auth != null"
+          }
+        },
+        "tradeSlots": {
+          "$uid": {
+            ".write": "auth != null"
+          }
+        },
+        "duels": {
+          "$id": {
+            ".write": "auth != null"
+          }
+        },
+        "tents": {
+          "$key": {
+            ".write": "auth != null"
+          }
+        },
+        "museum": {
+          "$id": {
+            ".write": "auth != null"
+          }
+        },
+        "melody": {
+          ".write": "auth != null"
+        }
+      }
+    }
+  }
+}

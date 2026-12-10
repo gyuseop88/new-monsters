@@ -1,0 +1,711 @@
+[
+  {
+    "id": "u7_q751_1",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "마찰 전기는 건조한 날 잘 발생한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(5) 마찰한 두 물체는 서로 다른 전하로 대전되므로 두 물체 사이에는 끌어당기는 힘이 작용한다."
+  },
+  {
+    "id": "u7_q751_2",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "두 물체를 마찰할 때 전자가 이동한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(5) 마찰한 두 물체는 서로 다른 전하로 대전되므로 두 물체 사이에는 끌어당기는 힘이 작용한다."
+  },
+  {
+    "id": "u7_q751_3",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전자를 잃은 물체는 (+)전하로 대전된다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(5) 마찰한 두 물체는 서로 다른 전하로 대전되므로 두 물체 사이에는 끌어당기는 힘이 작용한다."
+  },
+  {
+    "id": "u7_q751_4",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "서로 다른 종류의 물체를 마찰하면, 두 물체는 다른 종류의 전기를 띤다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(5) 마찰한 두 물체는 서로 다른 전하로 대전되므로 두 물체 사이에는 끌어당기는 힘이 작용한다."
+  },
+  {
+    "id": "u7_q751_5",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "마찰한 서로 다른 두 물체 사이에는 밀어 내는 힘이 작용한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(5) 마찰한 두 물체는 서로 다른 전하로 대전되므로 두 물체 사이에는 끌어당기는 힘이 작용한다."
+  },
+  {
+    "id": "u7_q763",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "털가죽과 플라스틱 막대를 문지르면 플라스틱 막대는 (-)전기를 띤다. 이에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "털가죽은 (+)전기를 띤다.",
+      "플라스틱 막대는 전자를 잃었다.",
+      "전자는 플라스틱 막대에서 털가죽으로 이동했다.",
+      "플라스틱 막대 내부에서 전자가 새로 생성되었다."
+    ],
+    "answer": 0,
+    "explanation": "②, ③ 플라스틱 막대가 (-)전기를 띠므로, 전자가 털가죽에서 플라스틱 막대로 이동하여 플라스틱 막대가 전자를 얻은 것이다."
+  },
+  {
+    "id": "u7_q766",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "서로 다른 두 물체를 마찰할 때, ( ㉠ )을(를) 잃은 물체는 ( ㉡ )전하로 대전되고, ( ㉢ )을(를) 얻은 물체는 ( ㉣ )전하로 대전된다. ㉠~㉣에 들어갈 말을 옳게 짝 지은 것은?",
+    "choices": [
+      "㉠ 원자핵 / ㉡ + / ㉢ 전자 / ㉣ -",
+      "㉠ 원자핵 / ㉡ - / ㉢ 전자 / ㉣ +",
+      "㉠ 전자 / ㉡ + / ㉢ 원자핵 / ㉣ +",
+      "㉠ 전자 / ㉡ + / ㉢ 전자 / ㉣ -"
+    ],
+    "answer": 3,
+    "explanation": "서로 다른 두 물체를 마찰할 때, 물체 사이에 이동하는 것은 원자핵이 아니라 전자이다. 전자를 잃은 물체는 (+)전하로 대전되고, 전자를 얻은 물체는 (-)전하로 대전된다."
+  },
+  {
+    "id": "u7_q791_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전하의 흐름을 전류라고 한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "전하의 흐름을 전류라 하며, 전류는 (+)극에서 (-)극 쪽으로 흐른다. 이때 전자의 이동 방향은 전류 방향과 반대 방향이며, 1 A=1000 mA이다."
+  },
+  {
+    "id": "u7_q791_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전류는 전지의 (+)극 쪽에서 (-)극 쪽으로 흐른다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "전하의 흐름을 전류라 하며, 전류는 (+)극에서 (-)극 쪽으로 흐른다. 이때 전자의 이동 방향은 전류 방향과 반대 방향이며, 1 A=1000 mA이다."
+  },
+  {
+    "id": "u7_q791_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전류의 방향과 전자의 이동 방향은 같다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "전하의 흐름을 전류라 하며, 전류는 (+)극에서 (-)극 쪽으로 흐른다. 이때 전자의 이동 방향은 전류 방향과 반대 방향이며, 1 A=1000 mA이다."
+  },
+  {
+    "id": "u7_q791_4",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전류의 단위로는 A(암페어)와 mA(밀리암페어)를 사용하며, 1 A는 100 mA이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "전하의 흐름을 전류라 하며, 전류는 (+)극에서 (-)극 쪽으로 흐른다. 이때 전자의 이동 방향은 전류 방향과 반대 방향이며, 1 A=1000 mA이다."
+  },
+  {
+    "id": "u7_q794_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "회로에 항상 병렬로 연결한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "전류계는 회로에 항상 직렬연결하여 사용한다."
+  },
+  {
+    "id": "u7_q794_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전류계의 (+)단자는 전원 장치의 (+)극 쪽에 연결한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "전류계는 회로에 항상 직렬연결하여 사용한다."
+  },
+  {
+    "id": "u7_q794_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "측정하려는 전류의 세기가 전류계의 최댓값을 넘지 않도록 (-)단자를 연결한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "전류계는 회로에 항상 직렬연결하여 사용한다."
+  },
+  {
+    "id": "u7_q794_4",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "측정하려는 전류의 세기를 모를 때는 (-)단자 중 가장 큰 값에 연결한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "전류계는 회로에 항상 직렬연결하여 사용한다."
+  },
+  {
+    "id": "u7_q804_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "가정에서 사용하는 전기 기구들은 병렬연결되어 있다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(2), (3) 모든 전기 기구에는 같은 크기의 전압이 걸린다. 이때 전기 기구마다 저항이 다르므로 각 전기 기구에 흐르는 전류의 세기도 다르다."
+  },
+  {
+    "id": "u7_q804_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "모든 전기 기구에는 같은 세기의 전류가 흐른다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2), (3) 모든 전기 기구에는 같은 크기의 전압이 걸린다. 이때 전기 기구마다 저항이 다르므로 각 전기 기구에 흐르는 전류의 세기도 다르다."
+  },
+  {
+    "id": "u7_q804_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "연결한 전기 기구마다 각각 다른 전압이 걸린다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2), (3) 모든 전기 기구에는 같은 크기의 전압이 걸린다. 이때 전기 기구마다 저항이 다르므로 각 전기 기구에 흐르는 전류의 세기도 다르다."
+  },
+  {
+    "id": "u7_q804_4",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전기 기구를 한 개만 사용할 때에도 모든 전기 기구의 전원을 켜야 한다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(2), (3) 모든 전기 기구에는 같은 크기의 전압이 걸린다. 이때 전기 기구마다 저항이 다르므로 각 전기 기구에 흐르는 전류의 세기도 다르다."
+  },
+  {
+    "id": "u7_q805_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "물질의 종류에 따라 다르다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "저항은 물질 종류에 따라 다르며 전자가 이동하면서 원자와 충돌 때문에 생긴다. 전기 저항=이다."
+  },
+  {
+    "id": "u7_q805_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "자유 전자가 이동하면서 원자와 충돌하여 생긴다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "저항은 물질 종류에 따라 다르며 전자가 이동하면서 원자와 충돌 때문에 생긴다. 전기 저항=이다."
+  },
+  {
+    "id": "u7_q805_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전기 저항은 전류의 흐름을 방해하는 정도를 나타낸다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "저항은 물질 종류에 따라 다르며 전자가 이동하면서 원자와 충돌 때문에 생긴다. 전기 저항=이다."
+  },
+  {
+    "id": "u7_q805_4",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전기 저항의 단위는 Ω(옴)이며, 전기 저항=이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "저항은 물질 종류에 따라 다르며 전자가 이동하면서 원자와 충돌 때문에 생긴다. 전기 저항=이다."
+  },
+  {
+    "id": "u7_q810_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "소비 전력은 1 분 동안 전기 기구가 소모하는 전기 에너지이다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(1) 소비 전력은 1초 동안 전기 기구가 소모하는 전기 에너지이다."
+  },
+  {
+    "id": "u7_q810_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "소비 전력의 단위는 J(줄)이다",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(1) 소비 전력은 1초 동안 전기 기구가 소모하는 전기 에너지이다."
+  },
+  {
+    "id": "u7_q810_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전기 기구의 소비 전력이 클수록 같은 시간 동안 사용했을 때 소비하는 전기 에",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(1) 소비 전력은 1초 동안 전기 기구가 소모하는 전기 에너지이다."
+  },
+  {
+    "id": "u7_q819",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "전류계의 사용법에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "전류를 측정하고자 하는 곳에 병렬로 연결한다.",
+      "회로에 연결된 (-)단자에 해당하는 값과 눈금판의 최댓값이 일치하는 부분의 눈금을 읽는다.",
+      "(+)단자는 전지의 (+)극 쪽에 연결한다.",
+      "전류의 값을 모를 경우 값이 가장 큰 (-)단자부터 연결한다."
+    ],
+    "answer": 0,
+    "explanation": "① 전류계는 전류를 측정하고자 하는 곳에 직렬로 연결한다."
+  },
+  {
+    "id": "u7_q831",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "소비 전력에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "소비 전력의 단위는 W(와트)이다.",
+      "1 초 동안 전기 기구가 사용하는 전기 에너지의 양이다.",
+      "전기 기구를 오래 사용할수록 소비 전력이 증가한다.",
+      "성능이 같지만 소비 전력이 작은 전기 기구를 사용하면 전기 에너지를 효율적으로 사용할 수 있다."
+    ],
+    "answer": 2,
+    "explanation": "③ 소비 전력은 1초 동안 사용한 전기 에너지이므로 전기 기구를 사용한 시간이 길어도 소비 전력은 같다."
+  },
+  {
+    "id": "u7_q845_1",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "자기장의 방향에 관계없이 힘의 방향은 일정하다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(1) 자기장의 방향이 반대로 되면 힘의 방향도 반대로 된다. (4) 전류의 방향이 바뀌면 도선이 받는 힘의 방향은 반대로 바뀐다."
+  },
+  {
+    "id": "u7_q845_2",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "자기장의 세기가 증가할수록 힘의 크기가 커진다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(1) 자기장의 방향이 반대로 되면 힘의 방향도 반대로 된다. (4) 전류의 방향이 바뀌면 도선이 받는 힘의 방향은 반대로 바뀐다."
+  },
+  {
+    "id": "u7_q845_3",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "도선에 흐르는 전류의 세기가 증가할수록 힘의 크기가 커진다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 0,
+    "explanation": "(1) 자기장의 방향이 반대로 되면 힘의 방향도 반대로 된다. (4) 전류의 방향이 바뀌면 도선이 받는 힘의 방향은 반대로 바뀐다."
+  },
+  {
+    "id": "u7_q845_4",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "easy",
+    "type": "ox",
+    "prompt": "전류의 방향이 바뀌어도 도선이 받는 힘의 방향은 바뀌지 않는다.",
+    "choices": [
+      "O",
+      "X"
+    ],
+    "answer": 1,
+    "explanation": "(1) 자기장의 방향이 반대로 되면 힘의 방향도 반대로 된다. (4) 전류의 방향이 바뀌면 도선이 받는 힘의 방향은 반대로 바뀐다."
+  },
+  {
+    "id": "u7_q866",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "자기장 속에서 전류가 흐르는 도선이 받는 힘을 이용한 기구가 아닌 것은?",
+    "choices": [
+      "전압계",
+      "선풍기",
+      "스피커",
+      "전구"
+    ],
+    "answer": 3,
+    "explanation": "④ 전구는 전류가 흐를 때 빛을 내도록 만든 기구이다."
+  },
+  {
+    "id": "u7_sup_1",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "전압이 일정할 때 전기 회로에 흐르는 전류의 세기와 저항의 관계는?",
+    "choices": [
+      "저항에 반비례한다",
+      "저항에 비례한다",
+      "저항과 관계없이 일정하다",
+      "저항의 제곱에 비례한다"
+    ],
+    "answer": 0,
+    "explanation": "옴의 법칙(I = V/R)에 따라 전압이 같을 때 저항이 클수록 전류는 작아집니다."
+  },
+  {
+    "id": "u7_sup_2",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "저항이 5 Ω인 니크롬선에 10 V의 전압을 걸었을 때 흐르는 전류의 세기는?",
+    "choices": [
+      "2 A",
+      "0.5 A",
+      "5 A",
+      "50 A"
+    ],
+    "answer": 0,
+    "explanation": "I = V ÷ R = 10 V ÷ 5 Ω = 2 A입니다."
+  },
+  {
+    "id": "u7_sup_3",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "가정에서 여러 전기 기구를 멀티탭에 연결할 때 주로 사용하는 연결 방식과 그 까닭은?",
+    "choices": [
+      "병렬연결 — 각 기구에 같은 전압이 걸리고 독립적으로 켜고 끌 수 있어서",
+      "직렬연결 — 하나를 끄면 모두 함께 꺼져서 편리하므로",
+      "직렬연결 — 전체 저항이 작아지므로",
+      "병렬연결 — 전류가 모든 기구에 똑같이 흐르므로"
+    ],
+    "answer": 0,
+    "explanation": "병렬연결은 각 저항에 걸리는 전압이 같고 한 기구를 꺼도 다른 기구가 작동합니다."
+  },
+  {
+    "id": "u7_sup_4",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "소비 전력이 1000 W인 전기 다리미를 2시간 사용했을 때 소비한 전력량은?",
+    "choices": [
+      "2000 Wh (2 kWh)",
+      "500 Wh",
+      "1000 Wh",
+      "200 Wh"
+    ],
+    "answer": 0,
+    "explanation": "전력량 = 소비 전력(W) × 사용 시간(h) = 1000 × 2 = 2000 Wh입니다."
+  },
+  {
+    "id": "u7_sup_5",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "코일에 전류가 흐를 때 생기는 자기장을 더 강하게 만드는 방법으로 옳은 것은?",
+    "choices": [
+      "코일에 흐르는 전류를 세게 하거나 코일의 감은 수를 늘린다",
+      "전류의 방향을 바꾼다",
+      "코일의 감은 수를 줄인다",
+      "전압을 낮춘다"
+    ],
+    "answer": 0,
+    "explanation": "전류가 셀수록, 코일을 촘촘히 많이 감을수록, 철심을 넣을수록 전자석의 자기장이 강해집니다."
+  },
+  {
+    "id": "u7_sup_6",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "medium",
+    "type": "choice",
+    "prompt": "자기장 안에서 전류가 흐르는 도선이 받는 힘의 원리를 이용한 전기 기구가 아닌 것은?",
+    "choices": [
+      "전기 난로",
+      "선풍기 (전동기)",
+      "세탁기",
+      "스피커"
+    ],
+    "answer": 0,
+    "explanation": "전기 난로는 전류의 열작용을 이용하며, 선풍기·세탁기·스피커는 자기장 속 전류가 받는 힘을 이용합니다."
+  },
+  {
+    "id": "u7_sup_7",
+    "unit": 7,
+    "subunit": "7-1. 전기의 발생",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "(-)로 대전된 에보나이트 막대를 대전되지 않은 검전기의 금속판에 가까이 댔을 때 일어나는 현상은?",
+    "choices": [
+      "금속판은 (+)전하, 금속박은 (-)전하를 띠며 금속박이 벌어진다",
+      "금속판은 (-)전하, 금속박은 (+)전하를 띤다",
+      "전자들이 금속박에서 금속판으로 올라온다",
+      "금속박이 오므라든다"
+    ],
+    "answer": 0,
+    "explanation": "정전기 유도로 전자가 (-)막대에 밀려 금속박으로 내려가 금속판은 (+), 금속박은 (-)로 벌어집니다."
+  },
+  {
+    "id": "u7_sup_8",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "6 Ω과 3 Ω 두 저항을 직렬연결해 18 V 전원에 연결했을 때 회로에 흐르는 전류는?",
+    "choices": [
+      "2 A",
+      "3 A",
+      "6 A",
+      "9 A"
+    ],
+    "answer": 0,
+    "explanation": "직렬 전체 저항 R = 6 + 3 = 9 Ω이므로 전류 I = 18 V ÷ 9 Ω = 2 A입니다."
+  },
+  {
+    "id": "u7_sup_9",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "6 Ω과 3 Ω 두 저항을 병렬연결해 6 V 전원에 연결했을 때, 두 저항에 흐르는 전체 전류는?",
+    "choices": [
+      "3 A",
+      "1 A",
+      "2 A",
+      "0.67 A"
+    ],
+    "answer": 0,
+    "explanation": "병렬은 각각 6 V가 걸리므로 6 Ω에 1 A, 3 Ω에 2 A가 흘러 전체 전류는 1 + 2 = 3 A입니다."
+  },
+  {
+    "id": "u7_sup_10",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "같은 저항 2개를 직렬연결했을 때와 병렬연결했을 때 전체 저항을 비교하면?",
+    "choices": [
+      "직렬연결이 병렬연결보다 전체 저항이 4배 크다",
+      "직렬연결이 병렬연결보다 전체 저항이 작다",
+      "두 연결의 전체 저항은 같다",
+      "병렬연결하면 저항을 추가할수록 전체 저항이 커진다"
+    ],
+    "answer": 0,
+    "explanation": "같은 저항 R 2개는 직렬 2R, 병렬 R/2이므로 직렬이 4배 큽니다."
+  },
+  {
+    "id": "u7_sup_11",
+    "unit": 7,
+    "subunit": "7-2. 전기 회로와 에너지",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "전압이 220 V인 콘센트에 440 W 전기 기구를 연결했을 때 흐르는 전류는?",
+    "choices": [
+      "2 A",
+      "0.5 A",
+      "4 A",
+      "220 A"
+    ],
+    "answer": 0,
+    "explanation": "소비 전력(P) = 전압(V) × 전류(I)이므로 I = 440 ÷ 220 = 2 A입니다."
+  },
+  {
+    "id": "u7_sup_12",
+    "unit": 7,
+    "subunit": "7-3. 전류의 자기 작용",
+    "attribute": "physics",
+    "difficulty": "hard",
+    "type": "choice",
+    "prompt": "자기장 안에서 전류가 흐르는 도선이 받는 힘의 방향을 반대로 바꾸는 방법으로 옳은 것은?",
+    "choices": [
+      "전류의 방향만 반대로 바꾸거나 자석의 극만 반대로 바꾼다",
+      "전류의 방향과 자석의 극을 동시에 반대로 바꾼다",
+      "전류의 세기만 2배로 키운다",
+      "자석을 더 강한 것으로 바꾼다"
+    ],
+    "answer": 0,
+    "explanation": "전류 방향과 자석 극을 둘 다 동시에 바꾸면 힘의 방향은 원래대로 유지됩니다."
+  }
+]
