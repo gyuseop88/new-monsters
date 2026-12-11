@@ -1,8 +1,9 @@
 // 대형 스크롤 오픈월드 (물음표 춘천 시안 1 구조) + 포켓몬식 건물 실내 맵 3종
 window.World = (() => {
   const TILE = 32;
-  const VIEW_W = 1024;
-  const VIEW_H = 608;
+  // 화면 크기에 맞춰 바뀌는 시야 (폰 세로 화면 대응). 기본은 1024×608
+  let VIEW_W = 1024;
+  let VIEW_H = 608;
 
   let canvas, ctx;
   let running = false;
@@ -733,12 +734,36 @@ window.World = (() => {
     return spriteCache[src];
   }
 
+  // 📱 폰·세로 화면에서는 게임 화면이 남은 공간을 꽉 채우도록 시야 비율을 바꿈
+  const MOBILE_MQ = '(max-width: 900px), (orientation: portrait)';
+  function fitView() {
+    if (!canvas) return;
+    let w = 1024, h = 608;
+    const wrap = canvas.parentElement;
+    if (window.matchMedia && window.matchMedia(MOBILE_MQ).matches && wrap && wrap.clientWidth > 50 && wrap.clientHeight > 50) {
+      const aspect = wrap.clientWidth / wrap.clientHeight;
+      h = 608;
+      w = Math.round(Math.max(360, Math.min(1280, h * aspect)));
+    }
+    if (canvas.width !== w || canvas.height !== h) {
+      VIEW_W = w;
+      VIEW_H = h;
+      canvas.width = w;
+      canvas.height = h;
+      if (ctx) ctx.imageSmoothingEnabled = false;
+    }
+  }
+
   function init() {
     canvas = document.getElementById('world-canvas');
     canvas.width = VIEW_W;
     canvas.height = VIEW_H;
     ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
+    fitView();
+    window.addEventListener('resize', fitView);
+    window.addEventListener('orientationchange', () => setTimeout(fitView, 250));
+    if (window.ResizeObserver && canvas.parentElement) new ResizeObserver(fitView).observe(canvas.parentElement);
 
     window.addEventListener('keydown', e => {
       const k = e.key.toLowerCase();
