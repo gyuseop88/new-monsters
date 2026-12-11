@@ -200,6 +200,14 @@ window.Battle = (() => {
     else if (cur.isBoss) catchMeta.textContent = '보스전: HP를 0으로 만들어 정화!';
     else catchMeta.textContent = `보유 볼 ${totalBalls}개 · ${catchHint}`;
     document.getElementById('btn-action-catch').disabled = cur.isBoss || cur.isDuel || cur.mirrorMode || totalBalls <= 0;
+    const swBtn = document.getElementById('btn-action-switch');
+    if (swBtn) {
+      const n = switchCandidates().length;
+      swBtn.disabled = !canSwitch();
+      document.getElementById('switch-meta').textContent = cur.pvpMode || cur.isDuel
+        ? '결투 중에는 교체할 수 없어요'
+        : n ? `교체 가능 ${n}마리 · 교체하면 상대가 1회 반격` : '교체할 몬스터 없음 (파티 2마리 이상 필요)';
+    }
   }
 
   function updateHpBar(who, hp, maxHp) {
@@ -216,7 +224,82 @@ window.Battle = (() => {
     document.getElementById('battle-log').innerHTML = msg;
   }
 
+  // ===== 🔄 몬스터 교체 =====
+  function switchCandidates() {
+    return App.state.party
+      .map((m, idx) => ({ m, idx }))
+      .filter(({ m, idx }) => idx > 0 && m.hp > 0);
+  }
+
+  function canSwitch() {
+    return cur && !cur.pvpMode && !cur.isDuel && switchCandidates().length > 0;
+  }
+
+  function openSwitchPanel(forced) {
+    if (!cur || (cur.locked && !forced)) return;
+    const list = switchCandidates();
+    if (!list.length) { App.toast('교체할 수 있는 몬스터가 없어요! (파티 2마리 이상 · 체력이 남은 몬스터)'); return; }
+    SFX.play('click');
+    cur.switchForced = !!forced;
+    document.getElementById('battle-actions').classList.add('hidden');
+    document.getElementById('battle-quiz').classList.add('hidden');
+    document.getElementById('battle-feedback').classList.add('hidden');
+    document.getElementById('switch-title').textContent = forced
+      ? `💫 ${cur.playerDef.name}(이)가 지쳤다! 다음 몬스터를 고르세요`
+      : '교체할 몬스터를 고르세요 (교체하면 상대가 1회 반격해요)';
+    document.getElementById('btn-switch-cancel').classList.toggle('hidden', !!forced);
+    const wrap = document.getElementById('switch-list');
+    wrap.innerHTML = '';
+    list.forEach(({ m, idx }) => {
+      const def = App.getMonsterDef(m.id);
+      const adv = checkAdvantage(def.attribute, cur.enemy.def.attribute);
+      const advTag = adv.state === 'super' ? '<span class="sw-adv good">상성 유리</span>' : adv.state === 'weak' ? '<span class="sw-adv bad">상성 불리</span>' : '';
+      const pct = Math.round((m.hp / m.maxHp) * 100);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'switch-card';
+      btn.innerHTML = `<img src="${def.sprite}" class="${m.isShiny ? 'shiny-mon' : ''}" alt="" />
+        <span class="sw-info"><span class="sw-name"><b>${m.isShiny ? '✨ ' : ''}${def.name}</b> <span class="lv-pill">Lv.${m.lv}</span></span>
+        <span class="sw-sub">${ATTR_LABEL[def.attribute]} ${advTag}</span>
+        <span class="sw-hp"><span style="width:${pct}%"></span></span>
+        <span class="sw-sub">HP ${m.hp}/${m.maxHp}</span></span>`;
+      btn.addEventListener('click', () => doSwitch(idx));
+      wrap.appendChild(btn);
+    });
+    document.getElementById('battle-switch').classList.remove('hidden');
+  }
+
+  function closeSwitchPanel() {
+    document.getElementById('battle-switch').classList.add('hidden');
+  }
+
+  function doSwitch(idx) {
+    if (!cur) return;
+    const forced = cur.switchForced;
+    const prevName = cur.playerDef.name;
+    const [mon] = App.state.party.splice(idx, 1);
+    App.state.party.unshift(mon);
+    cur.player = mon;
+    cur.playerDef = App.getMonsterDef(mon.id);
+    cur.switchForced = false;
+    closeSwitchPanel();
+    renderBattleUI();
+    updateAdvBadge();
+    App.save();
+    App.updateHUD();
+    SFX.play('click');
+    if (forced) {
+      setLog(`가랏, <b>${cur.playerDef.name}</b>! 다시 과학 문제로 맞서자!`);
+      showActions();
+    } else {
+      cur.locked = true;
+      setLog(`${prevName}, 돌아와! 가랏, <b>${cur.playerDef.name}</b>!`);
+      setTimeout(() => { if (cur) enemyCounterTurn(); }, 700);
+    }
+  }
+
   function showActions() {
+    closeSwitchPanel();
     document.getElementById('battle-actions').classList.remove('hidden');
     document.getElementById('battle-quiz').classList.add('hidden');
     document.getElementById('battle-feedback').classList.add('hidden');
@@ -517,10 +600,15 @@ window.Battle = (() => {
 
     if (cur.player.hp <= 0) {
       if (cur.isDuel) finishDuelLoss('');
-      else {
-        setLog(`💦 ${cur.playerDef.name}(이)가 지쳤다! 연구소에서 체력이 자동 회복됩니다.`);
+      else if (canSwitch()) {
+        // 다른 몬스터가 남아 있으면 교체해서 계속 싸우기
+        setLog(`💫 ${cur.playerDef.name}(이)가 지쳤다! 다음 몬스터를 내보내자!`);
+        showFeedback(`💫 ${cur.playerDef.name} 기절!`, '파티에 체력이 남은 몬스터가 있어요. 다음 몬스터를 골라 계속 싸워요!', () => openSwitchPanel(true));
+      } else {
+        setLog(`💦 파티의 몬스터가 모두 지쳤다! 연구소에서 체력이 자동 회복됩니다.`);
         showFeedback('전투 종료', '오답노트에서 망각의 거울 복습 배틀로 빠르게 레벨업해 보세요!', () => {
-          cur.player.hp = cur.player.maxHp;
+          App.state.party.forEach(m => (m.hp = m.maxHp));
+          App.save();
           close();
         });
       }
@@ -566,9 +654,11 @@ window.Battle = (() => {
   }
 
   function bindEvents() {
-    document.querySelectorAll('#battle-actions .skill-btn').forEach(btn => {
+    document.querySelectorAll('#battle-actions .skill-btn[data-action]').forEach(btn => {
       btn.addEventListener('click', () => beginAction(btn.dataset.action));
     });
+    document.getElementById('btn-action-switch').addEventListener('click', () => openSwitchPanel(false));
+    document.getElementById('btn-switch-cancel').addEventListener('click', () => { SFX.play('click'); showActions(); });
     document.getElementById('btn-battle-run').addEventListener('click', () => {
       if (cur && cur.isDuel) {
         const lost = Math.min(App.state.coins, cur.stake);

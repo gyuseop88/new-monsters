@@ -720,16 +720,24 @@ window.App = (() => {
     onUnitLabComplete(1, grade, record);
   }
 
+  // 🐾 파티는 최대 6마리. 가득 찼을 때 잡으면 누구를 보낼지 고르기 (도감 기록은 남음)
+  const PARTY_MAX = 6;
+  let pendingCatch = null;
+
   function addCaughtMonster(id, lv, isShiny = false) {
     if (!state.caughtIds.includes(id)) state.caughtIds.push(id);
-    if (state.party.length < 6) {
-      const inst = createMonInstance(id, lv);
-      if (isShiny) {
-        inst.isShiny = true;
-        inst.maxHp = Math.round(inst.maxHp * 1.15);
-        inst.hp = inst.maxHp;
-      }
+    const inst = createMonInstance(id, lv);
+    if (isShiny) {
+      inst.isShiny = true;
+      inst.maxHp = Math.round(inst.maxHp * 1.15);
+      inst.hp = inst.maxHp;
+    }
+    if (state.party.length < PARTY_MAX) {
       state.party.push(inst);
+    } else {
+      pendingCatch = inst;
+      // 배틀 창이 닫힌 뒤에 선택 창 띄우기
+      setTimeout(openReleaseChoice, 700);
     }
     save();
     if (window.Extras && Extras.checkDexMilestones) Extras.checkDexMilestones();
@@ -803,7 +811,70 @@ window.App = (() => {
     document.getElementById('info-modal').classList.remove('hidden');
   }
 
+  function monCardHtml(m, def, extra) {
+    return `<div class="party-card">
+      <img src="${def.sprite}" class="${m.isShiny ? 'shiny-mon' : ''}" alt="${def.name}" />
+      <div style="flex:1;">
+        <div><b>${m.isShiny ? '✨ ' : ''}${def.name}</b> <span class="lv-pill">Lv.${m.lv}</span></div>
+        <div style="font-size:12px;color:#64748b;margin:3px 0;">${Battle.ATTR_LABEL[def.attribute]} · ${def.concept}</div>
+        <div style="margin-top:6px;">${extra}</div>
+      </div>
+    </div>`;
+  }
+
+  function openReleaseChoice() {
+    if (!pendingCatch) return;
+    const nDef = getMonsterDef(pendingCatch.id);
+    const html = `
+      <div class="social-box" style="background:#fffbeb;border-color:#fbbf24;margin-bottom:12px;">
+        <b>파티가 가득 찼어요 (${PARTY_MAX}/${PARTY_MAX})!</b><br/>
+        <span style="font-size:13px;color:#475569;">새로 잡은 <b>${nDef.name}</b>을(를) 파티에 넣으려면 한 마리를 자연으로 보내 주세요. 보낸 몬스터도 <b>도감 기록은 그대로 남아요.</b></span>
+      </div>
+      <div style="font-weight:800;margin:4px 0 6px;">🆕 새로 잡은 몬스터</div>
+      ${monCardHtml(pendingCatch, nDef, `<button class="btn sm secondary" onclick="App.skipNewCatch()">이 몬스터를 보내기 (파티 그대로)</button>`)}
+      <div style="font-weight:800;margin:12px 0 6px;">🐾 지금 파티 — 보낼 몬스터를 고르세요</div>
+      <div class="party-list">
+        ${state.party.map((m, idx) => monCardHtml(m, getMonsterDef(m.id),
+          `<button class="btn sm accent" onclick="App.releaseForNew(${idx})">이 몬스터를 보내고 교체</button>${idx === 0 ? ' <span class="zone-badge">선발</span>' : ''}`)).join('')}
+      </div>`;
+    openInfoModal('🐾 파티가 가득 찼어요', html);
+  }
+
+  function releaseForNew(idx) {
+    if (!pendingCatch || !state.party[idx]) return;
+    const gone = getMonsterDef(state.party[idx].id).name;
+    const inst = pendingCatch;
+    pendingCatch = null;
+    state.party.splice(idx, 1);
+    state.party.push(inst);
+    save();
+    updateHUD();
+    document.getElementById('info-modal').classList.add('hidden');
+    toast(`🌿 ${gone}을(를) 자연으로 보내고 ${getMonsterDef(inst.id).name}이(가) 파티에 합류했어요!`);
+  }
+
+  function skipNewCatch() {
+    if (!pendingCatch) return;
+    const name = getMonsterDef(pendingCatch.id).name;
+    pendingCatch = null;
+    document.getElementById('info-modal').classList.add('hidden');
+    toast(`🌿 ${name}을(를) 자연으로 보냈어요. (도감에는 기록됨)`);
+  }
+
+  function releaseFromParty(idx) {
+    if (state.party.length <= 1 || !state.party[idx]) return;
+    const def = getMonsterDef(state.party[idx].id);
+    if (!window.confirm(`${def.name} (Lv.${state.party[idx].lv})을(를) 자연으로 보낼까요?\n보낸 몬스터는 되돌릴 수 없어요. (도감 기록은 남아요)`)) return;
+    state.party.splice(idx, 1);
+    save();
+    updateHUD();
+    openParty();
+    toast(`🌿 ${def.name}을(를) 자연으로 보냈어요.`);
+  }
+
   function closeInfoModal() {
+    // 파티 가득 참 선택 창을 그냥 닫으면 새 몬스터는 보내기 처리
+    if (pendingCatch) { skipNewCatch(); return; }
     document.getElementById('info-modal').classList.add('hidden');
     if (window.Social && Social.onModalClose) Social.onModalClose();
   }
@@ -820,6 +891,7 @@ window.App = (() => {
           <button class="btn sm secondary" onclick="App.renamePlayer()">✏️ 이름 변경</button>
         </span>
       </div>
+      <div style="font-size:13px;color:#475569;margin-bottom:8px;">🐾 파티 <b>${state.party.length}/${PARTY_MAX}</b> · 맨 위 <b>선발</b> 몬스터가 먼저 싸우고, 배틀 중 <b>🔄 몬스터 교체</b>로 바꿀 수 있어요.</div>
       <div class="party-list">
         ${state.party
           .map((m, idx) => {
@@ -833,6 +905,7 @@ window.App = (() => {
                 <div style="font-size:12px;font-weight:700;">HP ${m.hp}/${m.maxHp} · EXP ${m.exp}/${m.lv * 30}</div>
                 <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
                   ${idx > 0 ? `<button class="btn sm primary" onclick="App.setLead(${idx})">선발 교체</button>` : ''}
+                  ${state.party.length > 1 ? `<button class="btn sm ghost" onclick="App.releaseFromParty(${idx})">🌿 보내기</button>` : ''}
                   ${def.evolvesTo ? `<button class="btn sm accent" ${canStoneEvo ? '' : 'disabled'} onclick="App.evolveWithStone(${idx})">💎 결정 진화 (Lv.${def.evolveLv} 자동)</button>` : '<span style="font-size:11.5px;color:#d97706;font-weight:700;">★ 최종 형태</span>'}
                 </div>
               </div>
@@ -1384,6 +1457,9 @@ window.App = (() => {
     manualCloudSave,
     renamePlayer,
     setLead,
+    releaseForNew,
+    skipNewCatch,
+    releaseFromParty,
     evolveWithStone,
     buyItem,
     clearNote,
