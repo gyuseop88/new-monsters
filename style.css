@@ -989,3 +989,111 @@ kbd {
   .lab-bench-layout, .graph-wrap, .var-grid, .battle-stage { grid-template-columns: 1fr; }
   .quiz-choices, .battle-actions { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   📱 PHONE / PORTRAIT LAYOUT (2026.12.10.)
+   - 위쪽 정보는 작게, 메뉴 버튼은 한 줄로 옆으로 밀어서 보기
+   - 게임 화면이 남은 공간을 꽉 채움 (world.js fitView와 짝)
+   ===================================================================== */
+@media (max-width: 900px), (orientation: portrait) {
+  #game-screen.active {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .hud-top {
+    padding: 6px 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .hud-left { gap: 8px; width: 100%; min-width: 0; }
+  .hud-player-info { min-width: 0; flex: 1; }
+  .hud-avatar { width: 34px; height: 34px; }
+  .hud-name-row { gap: 5px; flex-wrap: nowrap; overflow: hidden; }
+  .hud-name-row strong { font-size: 14px; white-space: nowrap; }
+  .title-pill, .zone-badge { font-size: 10px; padding: 1px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zone-badge { min-width: 0; }
+  .hud-stats-row { gap: 7px; font-size: 11px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hud-stats-row::-webkit-scrollbar { display: none; }
+  .hud-stats-row > span { white-space: nowrap; }
+  .hud-item-stat img { width: 14px; height: 14px; }
+
+  .hud-quest {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 100%;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .hud-quest #hud-quest-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .quest-tag { font-size: 10px; padding: 1px 5px; }
+
+  /* 메뉴 버튼: 한 줄 + 옆으로 밀기 */
+  .hud-buttons {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 5px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .hud-buttons::-webkit-scrollbar { display: none; }
+  .hud-buttons .btn.sm { flex: 0 0 auto; padding: 5px 9px; font-size: 11.5px; white-space: nowrap; }
+
+  .live-ticker-bar { padding: 3px 8px; gap: 6px; font-size: 11px; flex-shrink: 0; }
+  .online-pill { font-size: 10px; padding: 1px 7px; }
+  .ticker-icon { font-size: 12px; }
+  .raid-banner { flex-shrink: 0; padding: 6px 8px; gap: 8px; }
+
+  /* 게임 화면: 남은 공간 전부 */
+  .world-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px;
+    justify-content: flex-start;
+  }
+  #world-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-width: 2px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .controls-bar { display: none; }
+
+  /* 터치 버튼: 게임 화면 아래쪽에 겹쳐서, 살짝 작게 */
+  .touch-pad { bottom: 10px; left: 8px; right: 8px; }
+  .dpad { width: 132px; height: 132px; }
+  .dpad-btn { width: 44px; height: 44px; font-size: 17px; background: rgba(15,23,42,0.6); }
+  .dpad-btn.up, .dpad-btn.down { left: 44px; }
+  .dpad-btn.left, .dpad-btn.right { top: 44px; }
+  .touch-actions { max-width: 200px; gap: 6px; }
+  .touch-act { padding: 10px 12px; font-size: 13px; background: rgba(15,23,42,0.68); }
+  .touch-act.primary { padding: 12px 16px; }
+}
+
+/* 📱 폰 가로 화면(높이가 낮을 때): 위쪽 정보를 한 줄로 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hud-top { flex-wrap: nowrap; padding: 4px 8px; }
+  .hud-left { width: auto; flex: 0 0 auto; max-width: 42%; }
+  .hud-quest { display: none; }
+  .hud-buttons { flex: 1 1 auto; min-width: 0; width: auto; }
+  .hud-avatar { width: 28px; height: 28px; }
+  .live-ticker-bar { padding: 2px 8px; }
+  .dpad { width: 120px; height: 120px; }
+  .dpad-btn { width: 40px; height: 40px; }
+  .dpad-btn.up, .dpad-btn.down { left: 40px; }
+  .dpad-btn.left, .dpad-btn.right { top: 40px; }
+  .touch-pad { bottom: 6px; }
+}
