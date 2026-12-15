@@ -551,7 +551,7 @@ window.Battle = (() => {
           cur.mirrorMode ? '🪞 오답 복습 승리! (EXP 1.5배)' : '전투 승리!',
           `${q.explanation} (보상: 🪙 +${rewardCoins}${coinMult > 1 ? ' [피버!]' : ''}, EXP +${rewardExp})`,
           () => {
-            if (cur.isBoss) App.addCaughtMonster(cur.enemy.id, cur.enemy.lv, false);
+            // 보스 몬스터는 이겨도 주지 않음 → 수호 각성 진화로만 얻기 (app.js GUARDIAN_AWAKEN)
             grantExpAndClose(rewardExp);
           }
         );

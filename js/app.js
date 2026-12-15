@@ -478,6 +478,28 @@ window.App = (() => {
     finalRecLv: 28
   };
   const recLv = u => DIFFICULTY.bossLv(u) - 1;
+
+  // 👑 수호 몬스터는 보스를 이겨도 주지 않고, 각 단원의 '후보 계열'을 각성 진화시켜야만 얻음
+  //   조건: ① 그 단원 보스 정화(코어) ② 보스 레벨 이상 ③ 진화 결정 1개
+  const GUARDIAN_AWAKEN = {
+    1: { guardian: '099', line: ['070', '071'] },
+    2: { guardian: '199', line: ['179', '180'] },
+    3: { guardian: '049', line: ['008', '009'] },
+    4: { guardian: '100', line: ['061', '062'] },
+    5: { guardian: '149', line: ['102', '103'] },
+    6: { guardian: '150', line: ['108', '109'] },
+    7: { guardian: '050', line: ['005', '006'] },
+    8: { guardian: '200', line: ['161', '162'] }
+  };
+  function awakenInfo(monId) {
+    for (const [u, g] of Object.entries(GUARDIAN_AWAKEN)) if (g.line.includes(monId)) return { unit: Number(u), ...g };
+    return null;
+  }
+  function awakenHint(u) {
+    const g = GUARDIAN_AWAKEN[u];
+    if (!g) return '';
+    return `수호 몬스터 ${getMonsterDef(g.guardian).name}의 힘이 [${getMonsterDef(g.line[0]).name}] 계열에 깃들었어! 그 계열을 Lv.${DIFFICULTY.bossLv(u)} 이상 키우고 진화 결정을 쓰면 👑 수호 각성 진화를 할 수 있다네. (파티 메뉴)`;
+  }
   const unitZoneId = u => (u === 1 ? 'market' : `unit${u}`);
   const unitTitle = u => `${ROMAN[u]}단원 ${UNIT_NAMES[u]}`;
 
@@ -569,6 +591,7 @@ window.App = (() => {
         lines.push(st.villain);
         lines.push({ speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: `잘했네, ${getPlayerName()} 연구원! ${st.q}` });
       }
+      if (GUARDIAN_AWAKEN[u]) lines.push({ speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: awakenHint(u) });
       const guide = chapterGuideLine(next);
       if (guide) lines.push({ speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: guide });
       state.pendingNudge = { from: u, to: next };
@@ -1138,6 +1161,15 @@ window.App = (() => {
           .map((m, idx) => {
             const def = getMonsterDef(m.id);
             const canStoneEvo = def.evolvesTo && state.evoStones > 0;
+            const aw = awakenInfo(m.id);
+            let awakenBtn = '';
+            if (aw) {
+              const gName = getMonsterDef(aw.guardian).name;
+              const cleared = (state.clearedUnits || []).includes(aw.unit);
+              const needLv = DIFFICULTY.bossLv(aw.unit);
+              const why = !cleared ? `${ROMAN[aw.unit]}단원 보스 정화 후` : m.lv < needLv ? `Lv.${needLv} 이상` : state.evoStones <= 0 ? '진화 결정 필요' : '';
+              awakenBtn = `<button class="btn sm awaken" ${why ? 'disabled' : ''} onclick="App.awakenGuardian(${idx})">👑 수호 각성 → ${gName}${why ? ` (${why})` : ' (진화 결정 1)'}</button>`;
+            }
             return `<div class="party-card ${idx === 0 ? 'active-mon' : ''}">
               <img src="${def.sprite}" class="${m.isShiny ? 'shiny-mon' : ''}" alt="${def.name}" />
               <div style="flex:1;">
@@ -1147,7 +1179,8 @@ window.App = (() => {
                 <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
                   ${idx > 0 ? `<button class="btn sm primary" onclick="App.setLead(${idx})">선발 교체</button>` : ''}
                   ${state.party.length > 1 ? `<button class="btn sm ghost" onclick="App.releaseFromParty(${idx})">🌿 보내기</button>` : ''}
-                  ${def.evolvesTo ? `<button class="btn sm accent" ${canStoneEvo ? '' : 'disabled'} onclick="App.evolveWithStone(${idx})">💎 결정 진화 (Lv.${def.evolveLv} 자동)</button>` : '<span style="font-size:11.5px;color:#d97706;font-weight:700;">★ 최종 형태</span>'}
+                  ${def.evolvesTo ? `<button class="btn sm accent" ${canStoneEvo ? '' : 'disabled'} onclick="App.evolveWithStone(${idx})">💎 결정 진화 (Lv.${def.evolveLv} 자동)</button>` : def.guardian ? '<span style="font-size:11.5px;color:#b45309;font-weight:800;">👑 수호 몬스터</span>' : '<span style="font-size:11.5px;color:#d97706;font-weight:700;">★ 최종 형태</span>'}
+                  ${awakenBtn}
                 </div>
               </div>
             </div>`;
@@ -1174,6 +1207,35 @@ window.App = (() => {
     save();
     openParty();
     toast(`${getMonsterDef(mon.id).name}(을)를 선발 몬스터로 지정했습니다!`);
+  }
+
+  function awakenGuardian(idx) {
+    const mon = state.party[idx];
+    if (!mon) return;
+    const aw = awakenInfo(mon.id);
+    if (!aw) return;
+    const needLv = DIFFICULTY.bossLv(aw.unit);
+    if (!(state.clearedUnits || []).includes(aw.unit)) { toast(`${ROMAN[aw.unit]}단원 보스를 먼저 정화해야 각성할 수 있어요!`); return; }
+    if (mon.lv < needLv) { toast(`Lv.${needLv} 이상이 되어야 각성할 수 있어요!`); return; }
+    if (state.evoStones <= 0) { toast('진화 결정이 부족해요! 현장 연구소 가상실험에서 S등급을 받으세요.'); return; }
+    const oldDef = getMonsterDef(mon.id);
+    const newDef = getMonsterDef(aw.guardian);
+    if (!window.confirm(`${oldDef.name}(Lv.${mon.lv})을(를) 진화 결정 1개로 수호 몬스터 ${newDef.name}(으)로 각성시킬까요?`)) return;
+    closeInfoModal();
+    state.evoStones -= 1;
+    mon.id = newDef.id;
+    mon.maxHp = Math.round(newDef.hp + (mon.lv - 1) * 14);
+    mon.hp = mon.maxHp;
+    if (!state.caughtIds.includes(newDef.id)) state.caughtIds.push(newDef.id);
+    save();
+    if (window.Extras && Extras.checkDexMilestones) Extras.checkDexMilestones();
+    updateHUD();
+    document.getElementById('evo-img-old').src = oldDef.sprite;
+    document.getElementById('evo-img-new').src = newDef.sprite;
+    document.getElementById('evo-title').textContent = `👑 ${oldDef.name}(이)가 수호 몬스터 ${newDef.name}(으)로 각성했다!`;
+    document.getElementById('evo-concept').textContent = `수호 각성: ${newDef.concept}`;
+    document.getElementById('evo-modal').classList.remove('hidden');
+    if (window.SFX) SFX.play('victory');
   }
 
   function evolveWithStone(idx) {
@@ -1220,7 +1282,8 @@ window.App = (() => {
         ${filtered
           .map(m => {
             const unlocked = caughtSet.has(m.id);
-            const tag = m.guardian ? '👑 전설' : m.wildUnit ? `${m.wildUnit}단원` : '진화';
+            const gEntry = m.guardian ? Object.values(GUARDIAN_AWAKEN).find(g => g.guardian === m.id) : null;
+            const tag = gEntry ? `👑 ${getMonsterDef(gEntry.line[0]).name} 계열 수호 각성` : m.wildUnit ? `${m.wildUnit}단원` : '진화';
             return `<div class="dex-card ${unlocked ? '' : 'locked'}">
               <div class="dex-no">No.${String(m.no).padStart(3, '0')} · ${Battle.ATTR_LABEL[m.attribute]}</div>
               <img src="${m.sprite}" alt="${m.name}" loading="lazy" />
@@ -1702,6 +1765,7 @@ window.App = (() => {
     releaseForNew,
     skipNewCatch,
     releaseFromParty,
+    awakenGuardian,
     evolveWithStone,
     buyItem,
     clearNote,
