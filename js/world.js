@@ -125,6 +125,8 @@ window.World = (() => {
       interactables: [
         { id: 'dr_q', x: 34 * TILE, y: 12 * TILE, charId: 'dr_q', dir: 'down', name: '큐 박사', label: '큐 박사와 대화 (체력 회복)' },
         { id: 'leo', x: 28 * TILE, y: 26 * TILE, charId: 'leo', dir: 'right', name: '라이벌 레오', label: '레오와 대화 (상성 팁)' },
+        { id: 'guide_trade', x: 28.5 * TILE, y: 41.4 * TILE, charId: 'assistant', dir: 'down', name: '교환소 도우미 하늘', label: '🔄 친구와 몬스터 교환하는 방법 듣기' },
+        { id: 'guide_arena', x: 49.5 * TILE, y: 41.4 * TILE, charId: 'resident', dir: 'down', name: '결투장 도우미 강철', label: '⚔️ 친구와 결투하는 방법 듣기' },
         { id: 'sign_daeryong', x: 43 * TILE, y: 17 * TILE, isSign: true, name: '춘천 월드맵', label: '물음표 춘천 8개 지역 보기' },
         { id: 'sign_west', x: 10 * TILE, y: 21 * TILE, isSign: true, name: '의암호 표지판', label: '서쪽: 블록 섬(Ⅳ) · 무지개 호수(Ⅲ)' },
         { id: 'sign_east', x: 69 * TILE, y: 21 * TILE, isSign: true, name: '구봉산 표지판', label: '동쪽: 별빛 고원(Ⅷ) · 대룡산 코어 탑' },
@@ -939,6 +941,7 @@ window.World = (() => {
     if (window.BGM) BGM.syncZone(zoneId);
     updateCamera();
     App.updateHUD();
+    if (App.onZoneEnter) App.onZoneEnter(zoneId);
   }
 
   function getZone() { return currentZone; }
@@ -1266,7 +1269,9 @@ window.World = (() => {
       if (!pool.length) pool = tbl.entries.map(e => e.mon);
       mon = pool[Math.floor(Math.random() * pool.length)];
     }
-    const lv = mon.stage === 2 ? 4 + Math.floor(Math.random() * 3) : 1 + Math.floor(Math.random() * 3);
+    // 📈 단원이 올라갈수록 야생 몬스터도 강해짐 (Ⅰ단원 Lv1~3 → Ⅷ단원 Lv22~24, 2단계 몬스터는 +3)
+    const baseLv = typeof u === 'number' ? 3 * u - 2 : 20;
+    const lv = baseLv + (mon.stage === 2 ? 3 : 0) + Math.floor(Math.random() * 3);
 
     const shinyChance = (buff && buff.kind === 'shiny') ? 0.15 : currentZone === 'island_secret' ? 0.10 : 0.05;
     const isShiny = Math.random() < shinyChance;

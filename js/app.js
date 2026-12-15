@@ -363,7 +363,24 @@ window.App = (() => {
 
     let qText = '';
     const z = World.getZone();
-    if (state.unit1BossCleared) {
+    const target = nextTargetUnit();
+    if (target === 'done') {
+      qText = '🎉 춘천의 사이언스 코어 완전 복원! 도감 200종 완성 · 결투장 · 교환소에 도전해 보세요!';
+    } else if (target === 'final') {
+      qText = z === 'daeryong'
+        ? `⚡ 최종장: 꼭대기의 제로와 3연전! (회복 없이 연속 배틀 · 권장 Lv.${DIFFICULTY.finalRecLv} 이상 6마리)`
+        : `⚡ 코어 8/8 완성! [대룡산 코어 탑]으로 — ${UNIT_ROUTE.final} (권장 Lv.${DIFFICULTY.finalRecLv} 이상 6마리)`;
+    } else if (target >= 2) {
+      const inZone = z === unitZoneId(target) || z === `indoor_lab_u${target}` || z === `indoor_shelter_u${target}`;
+      const lab = state.labGrades && state.labGrades[target];
+      if (!inZone) {
+        qText = `📜 제${target}장 [${unitTitle(target)}]으로! ${UNIT_ROUTE[target]} (보스 권장 Lv.${recLv(target)} · ${DIFFICULTY.recParty(target)}마리)`;
+      } else if (!lab) {
+        qText = `🔬 북쪽 [현장 연구소]에서 ${UNIT_TOPICS[target]} 가상실험으로 증거를 모으자! (증거가 있으면 보스가 약해져요)`;
+      } else {
+        qText = `⚔️ 실험 증거 ${lab}등급 확보! 간부와 수호 몬스터를 정화하자! (권장 Lv.${recLv(target)} · ${DIFFICULTY.recParty(target)}마리)`;
+      }
+    } else if (state.unit1BossCleared) {
       qText = '🎉 Ⅰ단원 클리어! 중앙 광장 [교환소·결투장]을 즐기거나 화학 도감을 완성해 보세요!';
     } else if (state.unit1LabGrade) {
       qText = `가상실험 ${state.unit1LabGrade}등급 증거 확보! 연금 시장 동쪽 결투장의 [간부 대충 & 알케미온]을 정화하자!`;
@@ -423,6 +440,218 @@ window.App = (() => {
       pImg.classList.add('hidden');
       pAv.classList.add('hidden');
     }
+  }
+
+
+  // =====================================================================
+  // 📜 이야기 진행 & 📈 난이도 곡선 (2026.12.11.)
+  //  - 교과서 순서(Ⅰ→Ⅷ)대로 다음 목표를 안내하고, 단원을 깰 때마다 장면 전환
+  //  - 단원이 올라갈수록 보스가 강해지고, 최종전은 코어 8개 + 3연전
+  // =====================================================================
+  const ROMAN = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'];
+  const UNIT_NAMES = { 1: '연금 시장', 2: '지층 산맥', 3: '무지개 호수', 4: '블록 섬', 5: '초록 들판', 6: '숨결 경기장', 7: '번개 댐', 8: '별빛 고원' };
+  const UNIT_TOPICS = { 1: '물질의 특성', 2: '지권의 변화', 3: '빛과 파동', 4: '물질의 구성', 5: '식물과 에너지', 6: '동물과 에너지', 7: '전기와 자기', 8: '별과 우주' };
+  const UNIT_ROUTE = {
+    1: '중앙 광장에서 ▼ 남쪽 길로 내려가요',
+    2: '중앙 광장 ▼ 남쪽 → 연금 시장에서 다시 ▼ 남쪽 길로 가요',
+    3: '중앙 광장 ◀ 서쪽 다리 → 블록 섬에서 다시 ◀ 서쪽 길로 가요',
+    4: '중앙 광장에서 ◀ 서쪽 다리를 건너요',
+    5: '중앙 광장에서 ▲ 북쪽 길로 올라가요',
+    6: '중앙 광장 ◀ 서쪽 → 블록 섬에서 ▼ 남쪽 길로 가요',
+    7: '중앙 광장 ◀ 서쪽 → 블록 섬 ◀ → 무지개 호수에서 ▼ 남쪽 길로 가요',
+    8: '중앙 광장에서 ▶ 동쪽 산길로 가요',
+    final: '별빛 고원에서 ▼ 남쪽 길 (또는 연금 시장 ▶ 동쪽 길)로 가요'
+  };
+  const DIFFICULTY = {
+    bossLv: u => (u === 1 ? 6 : 4 + 3 * u),        // Ⅰ 6 · Ⅱ 10 · Ⅲ 13 … Ⅷ 28
+    bossHp: u => (u === 1 ? 1.5 : 1.8),
+    bossAtk: u => (u === 1 ? 1.15 : 1.3),
+    labBonus: 0.8,                                  // 가상실험 증거가 있으면 보스 체력 ×0.8
+    recParty: u => (u === 1 ? 2 : 3),
+    finalTeam: [
+      { id: '006', lv: 30, label: '첫 번째' },
+      { id: '106', lv: 32, label: '두 번째' },
+      { id: '200', lv: 34, label: '마지막 비장의' }
+    ],
+    finalHp: 2.0,
+    finalAtk: 1.45,
+    finalRecLv: 28
+  };
+  const recLv = u => DIFFICULTY.bossLv(u) - 1;
+  const unitZoneId = u => (u === 1 ? 'market' : `unit${u}`);
+  const unitTitle = u => `${ROMAN[u]}단원 ${UNIT_NAMES[u]}`;
+
+  // 다음에 가야 할 단원 (교과서 순서대로 아직 못 깬 첫 단원)
+  function nextTargetUnit() {
+    const c = state.clearedUnits || [];
+    for (let u = 1; u <= 8; u++) if (!c.includes(u)) return u;
+    return state.zeroCleared ? 'done' : 'final';
+  }
+
+  // 파티 전력 요약 (상위 몬스터 평균 레벨)
+  function partyReadiness(need) {
+    const lvs = state.party.map(m => m.lv).sort((a, b) => b - a).slice(0, need);
+    const avg = lvs.length ? Math.round(lvs.reduce((a, b) => a + b, 0) / lvs.length) : 0;
+    return { count: state.party.length, avg };
+  }
+
+  function readinessWarning(u) {
+    const rl = u === 'final' ? DIFFICULTY.finalRecLv : recLv(u);
+    const rp = u === 'final' ? 6 : DIFFICULTY.recParty(u);
+    const r = partyReadiness(rp);
+    if (r.count >= rp && r.avg >= rl - 1) return null;
+    return { speaker: '큐 박사 (📡 통신)', npcId: 'dr_q',
+      text: `⚠️ 잠깐! 이 상대는 권장 전력이 [Lv.${rl} 이상 몬스터 ${rp}마리]야. 지금 파티는 ${r.count}마리, 평균 Lv.${r.avg}라 위험해. 풀숲에서 레벨을 올리거나 몬스터를 더 잡고 오는 걸 추천하네! (그래도 도전할 수는 있어)` };
+  }
+
+  // 단원을 깬 뒤의 이야기 (간부의 퇴장 대사 → 큐 박사 통신)
+  const CHAPTER_STORY = {
+    1: { villain: { speaker: '무물단 간부 대충', npcId: 'daechung', text: '흥! 금화 하나 들킨 걸로 끝난 줄 알아? 이번엔 땅속 암석이랑 광물을 대충 뒤섞어 놓을 테다!' },
+         q: '대충이 남쪽 안마산 쪽으로 도망쳤어! 코어 조각 기록을 보니 [Ⅱ단원 지층 산맥]의 암석과 광물이 뒤죽박죽이 되었다는군.' },
+    2: { villain: { speaker: '무물단 간부 대충', npcId: 'daechung', text: '광물을 다 구별하다니… 좋아, 이번엔 의암호의 빛을 대충 꺾어서 아무것도 안 보이게 해 주지!' },
+         q: '의암호 서쪽 [Ⅲ단원 무지개 호수]의 빛길이 꺼지고 있어! 반사와 굴절의 법칙으로 빛을 되찾아 주게.' },
+    3: { villain: { speaker: '무물단 간부 대충', npcId: 'daechung', text: '으앗, 대충으로는 더 못 버티겠다… 몰라 형님~! 형님이 좀 나서 주세요!' },
+         q: '대충이 무너지자 두 번째 간부 [몰라]가 움직이기 시작했어. [Ⅳ단원 블록 섬]의 원소 블록이 회색으로 변해 가고 있다네!' },
+    4: { villain: { speaker: '무물단 간부 몰라', npcId: 'molla', text: '원소랑 이온을 다 알아냈다고…? 그럼 식물이 왜 자라는지도 몰라도 되게 만들어 주지…' },
+         q: '북쪽 우두산 [Ⅴ단원 초록 들판]의 비닐하우스가 멈췄어! 식물이 시들기 전에 광합성의 비밀을 밝혀 주게.' },
+    5: { villain: { speaker: '무물단 간부 몰라', npcId: 'molla', text: '광합성까지… 하지만 사람 몸속 에너지는 몰라도 살 수 있다고…' },
+         q: '[Ⅵ단원 숨결 경기장] 선수들의 에너지가 바닥났대! 소화·순환·호흡이 어떻게 이어지는지 보여 주게.' },
+    6: { villain: { speaker: '무물단 간부 몰라', npcId: 'molla', text: '나도 이제 모르겠다… 그냥 형님이 알아서 하시겠지 뭐…' },
+         q: '마지막 간부 [그냥]이 의암댐을 멈춰 버렸어! [Ⅶ단원 번개 댐]의 전기 회로를 되살려 주게.' },
+    7: { villain: { speaker: '무물단 간부 그냥', npcId: 'geunyang', text: '전기를 다시 흐르게 했다고? 그럼 밤하늘 별빛까지 그냥 지워 버리지!' },
+         q: '동쪽 구봉산 [Ⅷ단원 별빛 고원]의 별 지도가 지워지고 있어! 별의 밝기와 거리의 비밀을 밝혀 주게.' },
+    8: { villain: { speaker: '무물단 간부 그냥', npcId: 'geunyang', text: '…단장님. 제로 단장님이 대룡산 코어 탑 꼭대기에서 기다리고 계신다. 너라면… 어쩌면…' },
+         q: '드디어 코어 조각 8개를 모두 모았네! 이제 [대룡산 코어 탑]의 제로를 만나러 갈 차례야. 제로는 몬스터 3마리로 쉬지 않고 연속 승부를 걸어 온다네. 파티 6마리를 Lv.28 이상으로 키우고, 상성이 다른 몬스터를 골고루 데려가게!' }
+  };
+
+  function chapterGuideLine(target) {
+    if (target === 'final') return `📍 가는 길: ${UNIT_ROUTE.final} · 권장: Lv.${DIFFICULTY.finalRecLv} 이상 6마리`;
+    if (typeof target !== 'number') return '';
+    const locked = window.Realtime && Realtime.isUnitUnlocked && !Realtime.isUnitUnlocked(target);
+    return `📍 가는 길: ${UNIT_ROUTE[target]} · 보스 권장: Lv.${recLv(target)} 이상 ${DIFFICULTY.recParty(target)}마리${locked ? ' (🔒 아직 선생님이 열어 주지 않은 지역이에요)' : ''}`;
+  }
+
+  // 🎬 장면 전환 카드
+  function playChapterCard(lines, onDone, ms = 2600) {
+    let el = document.getElementById('chapter-card');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'chapter-card';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = `<div class="cc-inner">${lines.map((t, i) => `<div class="cc-line cc-l${i}">${t}</div>`).join('')}<div class="cc-skip">화면을 누르면 넘어가요</div></div>`;
+    el.classList.remove('hide');
+    el.classList.add('show');
+    if (window.SFX) SFX.play('victory');
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      el.classList.remove('show');
+      el.classList.add('hide');
+      setTimeout(() => { el.classList.remove('hide'); if (onDone) onDone(); }, 450);
+    };
+    el.onclick = finish;
+    setTimeout(finish, ms);
+  }
+
+  function storyAfterClear(u) {
+    const next = nextTargetUnit();
+    const nextLine = next === 'final' ? '최종장 · 대룡산 코어 탑' : typeof next === 'number' ? `제${next}장 · ${unitTitle(next)} (${UNIT_TOPICS[next]})` : '';
+    playChapterCard([
+      `🌫️ 제${u}장 ${unitTitle(u)} — 망각 안개 정화 완료!`,
+      `💠 사이언스 코어 ${state.cores}/8`,
+      nextLine ? `다음 이야기 ▶ ${nextLine}` : ''
+    ], () => {
+      const st = CHAPTER_STORY[u];
+      const lines = [];
+      if (st) {
+        lines.push(st.villain);
+        lines.push({ speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: `잘했네, ${getPlayerName()} 연구원! ${st.q}` });
+      }
+      const guide = chapterGuideLine(next);
+      if (guide) lines.push({ speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: guide });
+      state.pendingNudge = { from: u, to: next };
+      save();
+      updateHUD();
+      if (lines.length) showDialog(lines);
+    });
+  }
+
+  // ⚡ 최종장: 제로와 3연전 (중간 회복 없음, 진 몬스터만 교체)
+  function startFinalGauntlet(stage) {
+    const spec = DIFFICULTY.finalTeam[stage];
+    const def = getMonsterDef(spec.id);
+    Battle.start(
+      { id: spec.id, lv: spec.lv },
+      {
+        unit: 'all',
+        isBoss: true,
+        noHeal: stage > 0,
+        hpMult: DIFFICULTY.finalHp,
+        atkMult: DIFFICULTY.finalAtk,
+        enemyTrainerSprite: NPC_PORTRAITS.zero,
+        title: `🏔️ 최종장 ${stage + 1}/3: 제로의 ${spec.label} 몬스터 ${def.name}!`,
+        introLog: stage === 0
+          ? '제로가 1~8단원 전체의 질문을 던진다! 3연전 동안 회복은 없다. 🔄 교체로 상성을 노리자!'
+          : `제로: "아직이다! ${spec.label} 몬스터, ${def.name}!" (체력은 회복되지 않았다!)`,
+        onVictory: () => {
+          if (stage + 1 < DIFFICULTY.finalTeam.length) {
+            const nx = getMonsterDef(DIFFICULTY.finalTeam[stage + 1].id);
+            showDialog([
+              { speaker: '무물단 단장 제로', npcId: 'zero', text: stage === 0 ? `제법이군… 하지만 쉴 틈은 없다! 다음은 ${nx.name}!` : `…여기까지 온 건 네가 처음이다. 마지막이다, ${nx.name}!` }
+            ], () => startFinalGauntlet(stage + 1));
+          } else {
+            finalVictory();
+          }
+        }
+      }
+    );
+  }
+
+  function finalVictory() {
+    state.zeroCleared = true;
+    state.coins += 500;
+    state.party.forEach(m => (m.hp = m.maxHp));
+    save();
+    updateHUD();
+    playChapterCard(['✨ 최종장 클리어!', '💠 사이언스 코어 완전 복원', '춘천에 다시 "왜?"가 돌아왔다'], () => {
+      showDialog([
+        { speaker: '무물단 단장 제로', npcId: 'zero', text: '…내가 버렸던 질문에 이렇게 진심으로 답해 주다니. 고마워. 나도 다시 연구소에서 함께 질문해 볼게.' },
+        { speaker: '사이언스 코어 완전 복원!', portrait: 'assets/sprites/item_core_full.png', text: '✨ 축하합니다! 춘천의 사이언스 코어가 완전히 복원되고 망각 안개가 모두 걷혔습니다! (최종장 클리어 보상 🪙 +500)' }
+      ]);
+    }, 3200);
+  }
+
+  // 지역을 옮길 때: 단원을 깬 지역을 벗어나면 큐 박사가 한 번 더 안내 / 새 지역 첫 방문 시 장 제목
+  function onZoneEnter(zoneId) {
+    if (!state.chapterSeen) state.chapterSeen = {};
+    const unitOfZone = zoneId === 'market' ? 1 : /^unit\d$/.test(zoneId) ? Number(zoneId.slice(4)) : zoneId === 'daeryong' ? 'final' : null;
+    const target = nextTargetUnit();
+
+    if (unitOfZone && !state.chapterSeen[unitOfZone]) {
+      state.chapterSeen[unitOfZone] = true;
+      save();
+      if (unitOfZone === target) {
+        const t = unitOfZone === 'final' ? '최종장 · 대룡산 코어 탑' : `제${unitOfZone}장 · ${unitTitle(unitOfZone)}`;
+        const sub = unitOfZone === 'final' ? '무물단 단장 제로가 기다리고 있다…' : `주제: ${UNIT_TOPICS[unitOfZone]} · 보스 권장 Lv.${recLv(unitOfZone)}`;
+        setTimeout(() => playChapterCard([t, sub], null, 1800), 400);
+        if (state.pendingNudge && state.pendingNudge.to === unitOfZone) { state.pendingNudge = null; save(); }
+        return;
+      }
+    }
+
+    const nudge = state.pendingNudge;
+    if (!nudge || zoneId.startsWith('indoor') || zoneId === unitZoneId(nudge.from)) return;
+    if (unitOfZone === nudge.to) { state.pendingNudge = null; save(); return; }
+    state.pendingNudge = null;
+    save();
+    const tgtName = nudge.to === 'final' ? '대룡산 코어 탑' : typeof nudge.to === 'number' ? unitTitle(nudge.to) : '';
+    if (!tgtName) return;
+    setTimeout(() => showDialog([
+      { speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: `${getPlayerName()} 연구원, 다음 목적지는 [${tgtName}]일세! 화면 위쪽 '현재 목표'에도 적어 두었네.` },
+      { speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: chapterGuideLine(nudge.to) }
+    ]), 500);
   }
 
   const REGION_STORY = {
@@ -515,13 +744,16 @@ window.App = (() => {
       const hasLab = state.labGrades && state.labGrades[u];
       showDialog([
         { speaker: st.bossLabel, npcId: st.boss, text: hasLab ? `헉! ${u}단원 가상실험 ${hasLab}등급 증거를 가져왔다고?! 하지만 수호 몬스터는 못 넘겨!` : st.intro },
-        { speaker: `수호 몬스터 ${st.gName}`, portrait: `assets/sprites/mon_${st.guardian}.png`, text: `망각 안개에 물든 ${st.gName}(이)가 나타났다! ${u}단원 과학 문제로 정화하자!` }
+        { speaker: `수호 몬스터 ${st.gName}`, portrait: `assets/sprites/mon_${st.guardian}.png`, text: `망각 안개에 물든 ${st.gName}(이)가 나타났다! ${u}단원 과학 문제로 정화하자!${hasLab ? ' (실험 증거로 보스 체력 -20%!)' : ' (현장 연구소 실험 증거가 있으면 보스 체력이 20% 줄어요)'}` },
+        ...[readinessWarning(u)].filter(Boolean)
       ], () => {
         Battle.start(
-          { id: st.guardian, lv: 5 + Math.floor(u / 2) },
+          { id: st.guardian, lv: DIFFICULTY.bossLv(u) },
           {
             unit: u,
             isBoss: true,
+            hpMult: DIFFICULTY.bossHp(u) * (hasLab ? DIFFICULTY.labBonus : 1),
+            atkMult: DIFFICULTY.bossAtk(u),
             enemyTrainerSprite: NPC_PORTRAITS[st.boss],
             title: `${u}단원 보스전: ${st.bossLabel} & ${st.gName}!`,
             introLog: st.intro,
@@ -532,40 +764,33 @@ window.App = (() => {
       return;
     }
     if (id === 'boss_zero') {
+      if ((state.cores || 0) < 8 && !state.zeroCleared) {
+        showDialog([
+          { speaker: '무물단 단장 제로', npcId: 'zero', text: `…코어 조각이 겨우 ${state.cores || 0}개? 나머지 조각을 모두 모아 오기 전엔 상대할 가치도 없다.` },
+          { speaker: '큐 박사 (📡 통신)', npcId: 'dr_q', text: `제로와 싸우려면 코어 조각 8개가 모두 필요하네! 지금 목표: ${(() => { const t = nextTargetUnit(); return typeof t === 'number' ? unitTitle(t) : '대룡산 코어 탑'; })()}` }
+        ]);
+        return;
+      }
       showDialog([
         { speaker: '무물단 단장 제로', npcId: 'zero', text: `대룡산 정상까지 올라오다니, 대단하군 ${getPlayerName()}… 하지만 질문은 사람을 다치게 할 뿐이야. 이제 모든 '왜?'를 지우겠다!` },
-        { speaker: '큐 박사', npcId: 'dr_q', text: '제로야, 예전에 네 질문을 가볍게 넘겨서 정말 미안하구나! 자, 우리 함께 마지막 질문에 답해 보자!' }
-      ], () => {
-        Battle.start(
-          { id: '200', lv: 10 },
-          {
-            unit: 'all',
-            isBoss: true,
-            enemyTrainerSprite: NPC_PORTRAITS.zero,
-            title: '🏔️ 최종장: 무물단 단장 제로와 마지막 대결! (1~8단원 통합)',
-            introLog: '제로가 1~8단원 전체의 질문을 던진다! 모든 과학 원리로 사이언스 코어를 복원하자!',
-            onVictory: () => {
-              state.zeroCleared = true;
-              state.coins += 500;
-              save();
-              updateHUD();
-              showDialog([
-                { speaker: '무물단 단장 제로', npcId: 'zero', text: '…내가 버렸던 질문에 이렇게 진심으로 답해 주다니. 고마워. 나도 다시 연구소에서 함께 질문해 볼게.' },
-                { speaker: '사이언스 코어 완전 복원!', portrait: 'assets/sprites/item_core_full.png', text: '✨ 축하합니다! 춘천의 사이언스 코어가 완전히 복원되고 망각 안개가 모두 걷혔습니다! (최종장 클리어 보상 🪙 +500)' }
-              ]);
-            }
-          }
-        );
-      });
+        { speaker: '큐 박사', npcId: 'dr_q', text: '제로야, 예전에 네 질문을 가볍게 넘겨서 정말 미안하구나! 자, 우리 함께 마지막 질문에 답해 보자!' },
+        { speaker: '무물단 단장 제로', npcId: 'zero', text: '내 몬스터는 셋이다. 쉬지 않고 연속으로 상대해 주지. 회복할 틈은 없다!' },
+        ...[readinessWarning('final')].filter(Boolean)
+      ], () => startFinalGauntlet(0));
       return;
     }
-
     if (id === 'dr_q') {
       state.party.forEach(m => (m.hp = m.maxHp));
       save();
       showDialog([
         { speaker: '큐 박사', npcId: 'dr_q', text: `${getPlayerName()} 연구원, 고생이 많군! 파티 몬스터들의 체력을 모두 회복해 주었네! ✨` },
-        { speaker: '큐 박사', npcId: 'dr_q', text: '연금 시장 현장 연구소에서 S등급 실험 보고서를 얻으면 [진화 결정]을 받을 수 있어. [🐾 파티] 메뉴에서 진화에 사용해 보게!' }
+        (() => {
+          const t = nextTargetUnit();
+          if (t === 'done') return { speaker: '큐 박사', npcId: 'dr_q', text: '자네 덕분에 춘천이 다시 질문으로 가득해졌네! 이제 도감 200종 완성에 도전해 보게!' };
+          const name = t === 'final' ? '대룡산 코어 탑' : unitTitle(t);
+          return { speaker: '큐 박사', npcId: 'dr_q', text: `지금 목표는 [${name}]일세! ${chapterGuideLine(t)}` };
+        })(),
+        { speaker: '큐 박사', npcId: 'dr_q', text: '가상실험에서 S등급을 받으면 [진화 결정]을 얻을 수 있어. 상성이 다른 몬스터를 골고루 키워 두면 보스전에서 🔄 교체로 유리하게 싸울 수 있다네!' }
       ]);
     } else if (id === 'mari') {
       showDialog(
@@ -576,6 +801,16 @@ window.App = (() => {
       showDialog([
         { speaker: '라이벌 레오', npcId: 'leo', text: `흥, ${getPlayerName()}! 자신 있으면 중앙 광장 남동쪽 [⚔️ 연구원 결투장]으로 들어와 봐.` },
         { speaker: '라이벌 레오', npcId: 'leo', text: '결투장에선 코인을 걸고 1:1 승부를 겨루지! 이기면 상대 코인을 빼앗고, 지면 네 코인을 빼앗기니까 상성(물리→화학→생물→지구→물리)을 꼭 기억해!' }
+      ]);
+    } else if (id === 'guide_trade') {
+      showDialog([
+        { speaker: '교환소 도우미 하늘', npcId: 'assistant', text: `${getPlayerName()}! 뒤에 있는 [🔄 몬스터 교환소]에선 반 친구와 몬스터를 1:1로 바꿀 수 있어. 받은 몬스터는 인연 보너스 EXP +35!` },
+        { speaker: '교환소 도우미 하늘', npcId: 'assistant', text: '① 친구와 동시에 교환소에 들어가 → ② [교환기 동시 접속] 탭에서 보낼 몬스터를 고르고 → ③ 서로의 이름을 누르면 교환 완료! 상성이 다른 몬스터를 모으기 딱 좋아.' }
+      ]);
+    } else if (id === 'guide_arena') {
+      showDialog([
+        { speaker: '결투장 도우미 강철', npcId: 'resident', text: '뒤쪽 [⚔️ 연구원 결투장]에선 친구와 과학 문제로 1:1 승부! 이기면 건 코인을 가져가고, 지면 잃는다구!' },
+        { speaker: '결투장 도우미 강철', npcId: 'resident', text: '① 결투장 안 레오에게 말 걸기 → ② 걸 코인 고르기(0코인 연습도 OK) → ③ [실시간 결투]에서 방을 만들거나 친구 방에 도전! 결투에선 선발 몬스터 1마리로 싸우니까 가장 센 몬스터를 선발로 두자.' }
       ]);
     } else if (id === 'trade_desk') {
       showDialog(
@@ -635,12 +870,15 @@ window.App = (() => {
       if (!state.unit1LabGrade) {
         showDialog([
           { speaker: '무물단 간부 대충', npcId: 'daechung', text: '으하하! 금화? 한 번 대충 들어보고 무거우면 금이지 뭘 세 번씩 재고 그래프를 그려!' },
-          { speaker: '수호 몬스터 알케미온', portrait: 'assets/sprites/mon_099.png', text: '망각 안개에 휩싸인 알케미온이 포효한다! (북쪽 현장 연구소에서 밀도 증거를 얻으면 더욱 유리합니다.)' }
+          { speaker: '수호 몬스터 알케미온', portrait: 'assets/sprites/mon_099.png', text: '망각 안개에 휩싸인 알케미온이 포효한다! (북쪽 현장 연구소에서 밀도 증거를 얻으면 보스 체력이 20% 줄어요!)' },
+          ...[readinessWarning(1)].filter(Boolean)
         ], () => {
           Battle.start(
-            { id: '099', lv: 5 },
+            { id: '099', lv: DIFFICULTY.bossLv(1) },
             {
               isBoss: true,
+              hpMult: DIFFICULTY.bossHp(1),
+              atkMult: DIFFICULTY.bossAtk(1),
               enemyTrainerSprite: NPC_PORTRAITS.daechung,
               title: '보스전: 무물단 대충 & 알케미온!',
               introLog: '대충: "증거도 없이 덤비겠다고? 폭주한 알케미온을 막아봐!"',
@@ -651,14 +889,17 @@ window.App = (() => {
       } else {
         showDialog([
           { speaker: '무물단 간부 대충', npcId: 'daechung', text: `헉!! 진짜로 3번씩 반복 측정해서 밀도 19.3 g/cm³ 순금 증거(${state.unit1LabGrade}등급)를 가져오다니!!` },
-          { speaker: '수호 몬스터 알케미온', portrait: 'assets/sprites/mon_099.png', text: '대충: "하지만 순순히 코어 조각을 넘길 순 없지! 안개에 물든 수호 몬스터 알케미온, 나가라!!"' }
+          { speaker: '수호 몬스터 알케미온', portrait: 'assets/sprites/mon_099.png', text: '대충: "하지만 순순히 코어 조각을 넘길 순 없지! 안개에 물든 수호 몬스터 알케미온, 나가라!!"' },
+          ...[readinessWarning(1)].filter(Boolean)
         ], () => {
           Battle.start(
-            { id: '099', lv: 5 },
+            { id: '099', lv: DIFFICULTY.bossLv(1) },
             {
               isBoss: true,
+              hpMult: DIFFICULTY.bossHp(1) * DIFFICULTY.labBonus,
+              atkMult: DIFFICULTY.bossAtk(1),
               enemyTrainerSprite: NPC_PORTRAITS.daechung,
-              title: '1막 보스전: 수호 몬스터 알케미온 정화!',
+              title: '1막 보스전: 수호 몬스터 알케미온 정화! (실험 증거로 보스 체력 -20%)',
               introLog: '연금 시장의 수호 몬스터 알케미온이 망각 안개에 휩싸여 폭주한다!',
               onVictory: onBossVictory
             }
@@ -678,9 +919,9 @@ window.App = (() => {
       save();
       updateHUD();
       showDialog([
-        { speaker: '무물단 간부 대충', npcId: 'daechung', text: '으으… 대충 하면 안 되는 거였나… 다음 지역(Ⅱ. 지권의 변화)에선 두고 보자!' },
-        { speaker: '사이언스 코어 조각 Ⅰ 획득!', portrait: 'assets/sprites/item_core_frag.png', text: '[사이언스 코어 조각 Ⅰ — 물질의 특성]을 되찾았다! 알케미온이 파티에 합류했다! (보너스: 화학볼 +3)' }
-      ]);
+        { speaker: '무물단 간부 대충', npcId: 'daechung', text: '으으… 대충 하면 안 되는 거였나…' },
+        { speaker: '사이언스 코어 조각 Ⅰ 획득!', portrait: 'assets/sprites/item_core_frag.png', text: '[사이언스 코어 조각 Ⅰ — 물질의 특성]을 되찾았다! (보너스: 화학볼 +3)' }
+      ], () => storyAfterClear(1));
     }
   }
 
@@ -694,8 +935,8 @@ window.App = (() => {
     updateHUD();
     showDialog([
       { speaker: st.bossLabel, npcId: st.boss, text: `으으… ${unit}단원 과학 원리 앞에 완전히 졌다!` },
-      { speaker: `사이언스 코어 조각 ${unit} 획득! (${state.cores}/8)`, portrait: 'assets/sprites/item_core_frag.png', text: `[${st.name}]의 망각 안개가 걷히고 수호 몬스터 ${st.gName}(이)가 파티에 합류했다! (현재 코어 ${state.cores}/8)` }
-    ]);
+      { speaker: `사이언스 코어 조각 ${unit} 획득! (${state.cores}/8)`, portrait: 'assets/sprites/item_core_frag.png', text: `[${st.name}]의 망각 안개가 걷히고 수호 몬스터 ${st.gName}(이)가 정화되었다! (현재 코어 ${state.cores}/8)` }
+    ], first ? () => storyAfterClear(unit) : null);
   }
 
   function onUnitLabComplete(unit, grade, record) {
@@ -1449,6 +1690,7 @@ window.App = (() => {
     onLabComplete,
     onUnitLabComplete,
     addCaughtMonster,
+    onZoneEnter,
     gainExp,
     recordWrongAnswer,
     openInfoModal,

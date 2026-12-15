@@ -62,9 +62,19 @@ window.Battle = (() => {
   }
 
   function start(enemySpec, options = {}) {
-    const activeMon = App.getActiveMonster();
+    let activeMon = App.getActiveMonster();
     if (!activeMon) return;
-    if (activeMon.hp <= 0) activeMon.hp = activeMon.maxHp;
+    if (activeMon.hp <= 0) {
+      // 연전(최종전)에서는 회복 없이, 체력이 남은 몬스터가 먼저 나감
+      const aliveIdx = options.noHeal ? App.state.party.findIndex(m => m.hp > 0) : -1;
+      if (aliveIdx > 0) {
+        const [m] = App.state.party.splice(aliveIdx, 1);
+        App.state.party.unshift(m);
+        activeMon = m;
+      } else {
+        activeMon.hp = activeMon.maxHp;
+      }
+    }
 
     const enemyData = App.getMonsterDef(enemySpec.id);
     const enemyLv = enemySpec.lv || 2;
@@ -72,9 +82,12 @@ window.Battle = (() => {
     const shinyMult = isShiny ? 1.15 : 1.0;
     const isRaid = !!options.raidMode;
     const raidObj = isRaid && window.Realtime ? Realtime.getRoom().raid : null;
-    const enemyMaxHp = isRaid && raidObj ? raidObj.maxHp : Math.round((enemyData.hp + (enemyLv - 1) * 14) * shinyMult);
+    // 보스 강화 배율 (난이도 곡선: app.js DIFFICULTY)
+    const hpMult = options.hpMult || 1;
+    const atkMult = options.atkMult || 1;
+    const enemyMaxHp = isRaid && raidObj ? raidObj.maxHp : Math.round((enemyData.hp + (enemyLv - 1) * 14) * shinyMult * hpMult);
     const enemyCurHp = isRaid && raidObj ? raidObj.hp : enemyMaxHp;
-    const enemyAtk = Math.round((enemyData.atk + (enemyLv - 1) * 3) * shinyMult);
+    const enemyAtk = Math.round((enemyData.atk + (enemyLv - 1) * 3) * shinyMult * atkMult);
 
     cur = {
       unit: options.unit || World.getCurrentUnit() || 1,
